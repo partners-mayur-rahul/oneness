@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(shopify version *)",
+      "Bash(npm --version)",
+      "Bash(shopify --version)",
+      "Bash(shopify help *)",
+      "Bash(nvm list *)",
+      "Bash(nvm ls-remote *)",
+      "Bash(export PATH=\"/Users/admin/.nvm/versions/node/v24.12.0/bin:$PATH\")",
+      "Bash(shopify auth *)",
+      "mcp__Claude_in_Chrome__list_connected_browsers",
+      "mcp__Claude_in_Chrome__tabs_context_mcp"
+    ]
+  }
+}

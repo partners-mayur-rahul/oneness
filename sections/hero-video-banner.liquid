@@ -1,0 +1,170 @@
+{%- comment -%}
+  Hero Video Banner
+  - Full-bleed background (video or fallback image)
+  - Overlay headline, sub-copy, primary + ghost CTAs
+  - Honors prefers-reduced-motion (pauses autoplay)
+{%- endcomment -%}
+
+<section class="hero-video"
+         aria-label="{{ section.settings.heading | escape }}"
+         id="Section-{{ section.id }}">
+
+  <div class="hero-video__media">
+    {%- if section.settings.video != blank -%}
+      {{ section.settings.video
+         | video_tag: image_size: '1920x',
+                     autoplay: true,
+                     loop: true,
+                     muted: true,
+                     playsinline: true,
+                     controls: false }}
+    {%- elsif section.settings.video_url != blank -%}
+      <video autoplay loop muted playsinline preload="auto"
+             poster="{% if section.settings.fallback_image != blank %}{{ section.settings.fallback_image | image_url: width: 1920 }}{% else %}{{ 'hero-fallback.png' | asset_url }}{% endif %}">
+        <source src="{{ section.settings.video_url }}" type="video/mp4">
+      </video>
+    {%- elsif section.settings.fallback_image != blank -%}
+      {{ section.settings.fallback_image | image_url: width: 1920 | image_tag: loading: 'eager', widths: '600,900,1200,1600,1920' }}
+    {%- else -%}
+      <video autoplay loop muted playsinline preload="auto"
+             poster="{{ 'hero-fallback.png' | asset_url }}">
+        <source src="{{ 'hero-video.mp4' | asset_url }}" type="video/mp4">
+      </video>
+      <noscript>
+        <img src="{{ 'hero-fallback.png' | asset_url }}" width="1080" height="1350" alt="Sacred diya flame">
+      </noscript>
+    {%- endif -%}
+  </div>
+
+  <div class="hero-video__overlay" aria-hidden="true"></div>
+
+  <div class="hero-video__content">
+    {%- if section.settings.eyebrow != blank -%}
+      <div class="hero-video__eyebrow">{{ section.settings.eyebrow }}</div>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h1 class="hero-video__title">{{ section.settings.heading }}</h1>
+    {%- endif -%}
+
+    {%- if section.settings.sub != blank -%}
+      <p class="hero-video__sub">{{ section.settings.sub }}</p>
+    {%- endif -%}
+
+    <div class="hero-video__actions">
+      {%- if section.settings.cta_primary_text != blank -%}
+        <a href="{{ section.settings.cta_primary_link | default: '#' }}" class="btn btn--primary">
+          {{ section.settings.cta_primary_text }}
+        </a>
+      {%- endif -%}
+      {%- if section.settings.cta_secondary_text != blank -%}
+        <a href="{{ section.settings.cta_secondary_link | default: '#' }}" class="btn btn--ghost">
+          {{ section.settings.cta_secondary_text }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.settings.show_scroll_hint -%}
+    <div class="hero-video__scroll" aria-hidden="true">Scroll</div>
+  {%- endif -%}
+</section>
+
+<script>
+  (function () {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('#Section-{{ section.id }} video').forEach(function (v) {
+        v.removeAttribute('autoplay');
+        v.pause();
+      });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Hero Video Banner",
+  "tag": "section",
+  "class": "section-hero-video",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background media"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Background video (Shopify-hosted)"
+    },
+    {
+      "type": "url",
+      "id": "video_url",
+      "label": "Or external MP4 URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "fallback_image",
+      "label": "Fallback / poster image"
+    },
+    {
+      "type": "header",
+      "content": "Copy"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Pancha Deepam — The Five Holy Oils"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p>Soot-Free <em>Sacred</em> Lamp Oil</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "sub",
+      "label": "Sub-copy",
+      "default": "<p>A clean flame for a clear home. Pressed from cow's ghee, coconut, castor, gingelly and mahua — the way temples have lit lamps for centuries.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Calls to action"
+    },
+    {
+      "type": "text",
+      "id": "cta_primary_text",
+      "label": "Primary button text",
+      "default": "Shop the lamp oil"
+    },
+    {
+      "type": "url",
+      "id": "cta_primary_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "cta_secondary_text",
+      "label": "Secondary button text",
+      "default": "Learn the ritual"
+    },
+    {
+      "type": "url",
+      "id": "cta_secondary_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_scroll_hint",
+      "label": "Show scroll hint",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Video Banner"
+    }
+  ]
+}
+{% endschema %}

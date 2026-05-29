@@ -1,0 +1,148 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "show_prebook_banner": true,
+        "prebook_banner_text": "Pre-book now · Shipping from 10 June 2026",
+        "show_prebook": false,
+        "prebook_title": "Pre-book now",
+        "prebook_tag": "Early access",
+        "prebook_desc": "Orders will start shipping from 10th June 2026. Reserve yours from the first hand-blended batch — priority dispatch.",
+        "onetime_title": "One-time purchase",
+        "onetime_desc": "Ships from 10th June 2026 onwards. Free shipping above ₹499."
+      }
+    },
+    "ingredients": {
+      "type": "ingredients-showcase",
+      "settings": {
+        "eyebrow": "What's inside",
+        "heading": "The five oils, in one bottle",
+        "intro": "Every drop blends the proportions prescribed in Padma Purana — explore each one.",
+        "autoplay": true,
+        "autoplay_seconds": 5
+      },
+      "blocks": {
+        "ghee": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Cow's Ghee",
+            "sanskrit": "Gow Gritha",
+            "art_key": "ghee",
+            "description": "The most auspicious offering for a diya, traditionally used to attract divine grace into the home.",
+            "benefit_spiritual": "Attracts positive vibrations, destroys poverty and bestows wealth.",
+            "benefit_health": "Supports a clean, sattvic atmosphere for enclosed pooja rooms.",
+            "benefit_burn": "A rich golden flame associated with prosperity."
+          }
+        },
+        "gingelly": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Gingelly / Sesame Oil",
+            "sanskrit": "Tila Taila",
+            "art_key": "gingelly",
+            "description": "A revered oil in Hindu rituals, especially for protection and karmic purification.",
+            "benefit_spiritual": "Wards off evil spirits and helps eliminate doshas and past bad karmas.",
+            "benefit_health": "Creates a grounded, peaceful ritual environment.",
+            "benefit_burn": "A protective flame for peace and stability."
+          }
+        },
+        "castor": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Castor Oil",
+            "sanskrit": "Eranda Taila",
+            "art_key": "castor",
+            "description": "A dense traditional lamp oil valued for its long, steady burn.",
+            "benefit_spiritual": "Brings fame, growth and happy family life.",
+            "benefit_health": "Adds steadiness to the lamp for longer daily prayers.",
+            "benefit_burn": "A stable flame associated with charisma and growth."
+          }
+        },
+        "coconut": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Coconut Oil",
+            "sanskrit": "Naariyel Taila",
+            "art_key": "coconut",
+            "description": "A pure, cooling oil connected with auspicious beginnings and family worship.",
+            "benefit_spiritual": "Attracts blessings of Lord Ganesha and family deities.",
+            "benefit_health": "Keeps the ritual feel light, clean and gentle.",
+            "benefit_burn": "A bright flame associated with happiness."
+          }
+        },
+        "mahua": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Mahua Oil",
+            "sanskrit": "Madhuka Taila",
+            "art_key": "mahua",
+            "description": "A sacred forest oil traditionally connected with deep spiritual remedies.",
+            "benefit_spiritual": "Frees one from debt and health problems; attracts Lord Shiva's blessings.",
+            "benefit_health": "Completes the blend with grounding spiritual well-being.",
+            "benefit_burn": "A soft, honey-toned flame for inner balance."
+          }
+        }
+      },
+      "block_order": ["ghee", "gingelly", "castor", "coconut", "mahua"]
+    },
+    "guide": {
+      "type": "spiritual-guide-accordion",
+      "settings": {
+        "eyebrow": "Complete diya guide",
+        "heading": "Light it with the right direction and wick",
+        "intro": "A simple guide to turn daily lamp lighting into an intentional spiritual practice."
+      },
+      "blocks": {
+        "directions": {
+          "type": "item",
+          "settings": {
+            "question": "Which direction should the diya face?",
+            "answer": "<p>The direction of the flame carries intention. Use East and North for daily worship, and reserve South only for ancestral rites.</p>",
+            "show_grid": true,
+            "card_1_title": "East",
+            "card_1_body": "For health, clarity and auspicious beginnings.",
+            "card_2_title": "North",
+            "card_2_body": "For wealth, abundance and prosperity.",
+            "card_3_title": "West",
+            "card_3_body": "For fame, recognition and debt relief.",
+            "card_4_title": "South",
+            "card_4_body": "Only for ancestral offerings, not daily pooja."
+          }
+        },
+        "wicks": {
+          "type": "item",
+          "settings": {
+            "question": "Which wick should I use?",
+            "answer": "<p>The wick carries the prayer. Choose the wick based on the intention of your ritual.</p>",
+            "show_grid": true,
+            "card_1_title": "Cotton wick",
+            "card_1_body": "For everyday lamp lighting and steady daily pooja.",
+            "card_2_title": "Banana stem",
+            "card_2_body": "For ancestral forgiveness and blessings.",
+            "card_3_title": "Lotus stem",
+            "card_3_body": "For removing birth karma and deep spiritual cleansing.",
+            "card_4_title": "Red cotton",
+            "card_4_body": "For removing marriage obstacles and invoking auspicious union."
+          }
+        },
+        "oil": {
+          "type": "item",
+          "settings": {
+            "question": "Why use Pancha Deepam instead of regular oil?",
+            "answer": "<p>Pancha Deepam unites five sacred oils in one clean-burning blend. It supports a soot-free indoor pooja room while preserving the spiritual intention of traditional Hindu lamp lighting.</p>"
+          }
+        },
+        "routine": {
+          "type": "item",
+          "settings": {
+            "question": "How should I use it daily?",
+            "answer": "<p>Pour a small amount into a clean brass diya, place the wick toward your chosen direction, light with devotion, and allow the flame to burn naturally whenever possible.</p>"
+          }
+        }
+      },
+      "block_order": ["directions", "wicks", "oil", "routine"]
+    }
+  },
+  "order": ["main", "ingredients", "guide"]
+}

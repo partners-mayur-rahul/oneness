@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="en" class="js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Oneness Pancha Deepam — Theme Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap">
+  <style>
+/* ===========================================================
+   Oneness — Pancha Deepam | Sacred & Premium global styles
+   =========================================================== */
+:root {
+  --color-primary: #6B1B2C;
+  --color-accent: #C9A24A;
+  --color-bg: #FBF6EC;
+  --color-surface: #F4EBD7;
+  --color-text: #1F1410;
+  --color-muted: #6B5B4A;
+  --page-width: 1320px;
+  --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --shadow-soft: 0 6px 24px rgba(31, 20, 16, 0.08);
+  --shadow-glow: 0 0 32px rgba(201, 162, 74, 0.35);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img, svg, video { max-width: 100%; height: auto; display: block; }
+button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  color: var(--color-primary);
+}
+h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+h3 { font-size: clamp(1.4rem, 2.4vw, 1.8rem); }
+p { margin: 0 0 1rem; }
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.page-width {
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 40px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  padding: 14px 32px;
+  border-radius: 999px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.84rem;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), background 0.3s;
+  border: 1px solid transparent;
+}
+.btn--primary { background: var(--color-accent); color: var(--color-primary); box-shadow: var(--shadow-soft); }
+.btn--primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-glow); }
+.btn--ghost { background: transparent; border-color: currentColor; color: #fff; }
+.btn--ghost:hover { background: rgba(255, 255, 255, 0.1); }
+.btn--dark { background: var(--color-primary); color: var(--color-bg); }
+.btn--dark:hover { background: #4f1320; }
+
+.ornament {
+  display: flex; align-items: center; justify-content: center;
+  gap: 14px; margin: 12px 0 28px; color: var(--color-accent);
+}
+.ornament::before, .ornament::after {
+  content: ''; flex: 0 1 80px; height: 1px;
+  background: currentColor; opacity: 0.6;
+}
+.ornament span { font-size: 14px; }
+
+/* ---------- Reveal ---------- */
+[data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+[data-reveal].is-revealed { opacity: 1; transform: translateY(0); }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(251, 246, 236, 0.92);
+  backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid rgba(31, 20, 16, 0.06);
+  transition: box-shadow 0.3s;
+}
+.site-header.is-scrolled { box-shadow: var(--shadow-soft); }
+.site-header__inner {
+  display: flex; align-items: center; justify-content: space-between; padding: 18px 0;
+}
+.site-header__logo {
+  font-family: var(--font-display); font-size: 1.4rem;
+  letter-spacing: 0.16em; color: var(--color-primary); text-transform: uppercase;
+}
+.site-header__nav { display: flex; gap: 28px; }
+.site-header__nav a {
+  font-size: 0.86rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--color-text); position: relative;
+}
+.site-header__nav a::after {
+  content: ''; position: absolute; left: 0; bottom: -6px;
+  width: 100%; height: 1px; background: var(--color-accent);
+  transform: scaleX(0); transform-origin: right; transition: transform 0.3s var(--ease);
+}
+.site-header__nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+.site-header__cart { font-size: 0.86rem; letter-spacing: 0.12em; text-transform: uppercase; }
+@media (max-width: 749px) { .site-header__nav { display: none; } }
+
+/* ---------- Hero ---------- */
+.hero-video {
+  position: relative; min-height: clamp(560px, 92vh, 880px);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; overflow: hidden; isolation: isolate;
+}
+.hero-video__media { position: absolute; inset: 0; z-index: -2; }
+.hero-video__media svg { width: 100%; height: 100%; }
+.hero-video__overlay {
+  position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(31,20,16,0.55) 0%, rgba(107,27,44,0.55) 100%);
+}
+.hero-video__content {
+  text-align: center; max-width: 760px; padding: 0 24px;
+  animation: heroIn 1.2s var(--ease) both;
+}
+.hero-video__eyebrow {
+  color: var(--color-accent); font-size: 0.78rem;
+  letter-spacing: 0.4em; text-transform: uppercase; margin-bottom: 18px;
+}
+.hero-video__title {
+  font-family: var(--font-display); font-size: clamp(2.6rem, 6vw, 5rem);
+  font-weight: 500; line-height: 1.05; color: #fff; margin: 0 0 18px;
+  text-shadow: 0 2px 18px rgba(0,0,0,0.35);
+}
+.hero-video__title em { color: var(--color-accent); font-style: italic; }
+.hero-video__sub { font-size: 1.1rem; line-height: 1.6; opacity: 0.92; margin-bottom: 32px; }
+.hero-video__actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.hero-video__scroll {
+  position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+  font-size: 0.74rem; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.85;
+}
+.hero-video__scroll::after {
+  content: ''; display: block; margin: 8px auto 0;
+  width: 1px; height: 28px; background: currentColor;
+  animation: scrollHint 2s var(--ease) infinite;
+}
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scrollHint {
+  0%, 100% { opacity: 0.3; transform: translateY(0); }
+  50%      { opacity: 1;   transform: translateY(6px); }
+}
+
+/* ---------- Split ---------- */
+.split {
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: 70vh; position: relative;
+}
+.split__side {
+  padding: clamp(40px, 6vw, 90px) clamp(24px, 5vw, 70px);
+  display: flex; flex-direction: column; justify-content: center;
+  transition: flex 0.5s var(--ease);
+}
+.split__side--toxic { background: #1c1410; color: #cdb9b9; }
+.split__side--clean { background: linear-gradient(135deg, var(--color-surface), var(--color-bg)); color: var(--color-text); }
+.split__side h3 { font-size: clamp(1.6rem, 3vw, 2.4rem); color: inherit; margin-bottom: 10px; }
+.split__side--clean h3 { color: var(--color-primary); }
+.split__tag {
+  display: inline-block; font-size: 0.72rem; letter-spacing: 0.28em;
+  text-transform: uppercase; padding: 5px 12px; border-radius: 999px; margin-bottom: 18px;
+}
+.split__side--toxic .split__tag { background: rgba(255, 80, 80, 0.18); color: #ff9b9b; }
+.split__side--clean .split__tag { background: rgba(201,162,74,0.18); color: var(--color-accent); }
+.split__list { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 14px; }
+.split__list li { display: flex; gap: 12px; align-items: flex-start; font-size: 1rem; line-height: 1.5; }
+.split__icon {
+  flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700; font-size: 13px;
+}
+.split__icon--bad { background: rgba(255, 80, 80, 0.18); color: #ff7575; }
+.split__icon--good { background: var(--color-accent); color: var(--color-primary); }
+.split__divider { display: none; }
+@media (min-width: 900px) {
+  .split__divider {
+    display: grid; place-items: center;
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 78px; height: 78px; background: var(--color-bg); border-radius: 50%;
+    box-shadow: var(--shadow-glow); z-index: 1;
+    font-family: var(--font-display); color: var(--color-primary); font-size: 1.2rem;
+  }
+}
+@media (max-width: 899px) { .split { grid-template-columns: 1fr; } }
+
+/* ---------- Ingredients ---------- */
+.ingredients {
+  background: radial-gradient(ellipse at top, var(--color-surface), var(--color-bg) 70%);
+  padding: clamp(60px, 8vw, 120px) 0;
+}
+.ingredients__head { text-align: center; max-width: 720px; margin: 0 auto 60px; }
+.ingredients__layout {
+  display: grid; grid-template-columns: 240px 1fr 1fr;
+  gap: clamp(20px, 4vw, 60px); align-items: center;
+}
+.ingredients__tabs { display: flex; flex-direction: column; gap: 8px; }
+.ingredient-tab {
+  display: flex; align-items: center; gap: 14px; padding: 14px 16px;
+  border-radius: var(--radius-md); background: transparent; text-align: left;
+  font-family: var(--font-body); font-size: 0.95rem; color: var(--color-muted);
+  border: 1px solid transparent; transition: all 0.3s var(--ease); width: 100%;
+}
+.ingredient-tab__num {
+  display: grid; place-items: center; width: 32px; height: 32px;
+  border-radius: 50%; background: var(--color-surface);
+  font-family: var(--font-display); font-size: 1.05rem; color: var(--color-primary); flex-shrink: 0;
+}
+.ingredient-tab__label { font-weight: 500; }
+.ingredient-tab[aria-selected="true"] {
+  background: #fff; color: var(--color-primary);
+  border-color: rgba(201,162,74,0.4); box-shadow: var(--shadow-soft);
+}
+.ingredient-tab[aria-selected="true"] .ingredient-tab__num { background: var(--color-accent); color: #fff; }
+.ingredient-tab:hover { color: var(--color-primary); }
+.ingredients__visual {
+  position: relative; aspect-ratio: 1 / 1; display: grid; place-items: center;
+  background: #fff; border-radius: 50%; box-shadow: var(--shadow-soft); overflow: hidden;
+}
+.ingredients__visual::before {
+  content: ''; position: absolute; inset: -8px; border-radius: 50%;
+  background: conic-gradient(from 180deg, var(--color-accent), transparent 40%, var(--color-accent) 80%);
+  filter: blur(20px); opacity: 0.35; z-index: -1;
+}
+.ingredient-art {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  opacity: 0; transform: scale(0.92);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); padding: 0;
+  overflow: hidden; border-radius: var(--radius-md);
+}
+.ingredient-art[data-active="true"] { opacity: 1; transform: scale(1); }
+.ingredient-art svg { width: 100%; height: 100%; padding: 14%; }
+.ingredient-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ingredients__detail { position: relative; min-height: 280px; }
+.ingredient-panel {
+  position: absolute; inset: 0; opacity: 0; transform: translateX(20px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); pointer-events: none;
+}
+.ingredient-panel[data-active="true"] { opacity: 1; transform: translateX(0); pointer-events: auto; }
+.ingredient-panel__sanskrit {
+  font-family: var(--font-display); font-style: italic; color: var(--color-accent);
+  letter-spacing: 0.06em; font-size: 1.05rem; margin-bottom: 6px;
+}
+.ingredient-panel h3 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: 18px; }
+.ingredient-panel__benefits { display: grid; gap: 16px; margin-top: 24px; }
+.ingredient-panel__benefit { display: flex; gap: 14px; align-items: flex-start; }
+.ingredient-panel__benefit-label { font-weight: 600; color: var(--color-primary); }
+.ingredient-panel__benefit svg { width: 22px; height: 22px; flex-shrink: 0; color: var(--color-accent); }
+@media (max-width: 999px) {
+  .ingredients__layout { grid-template-columns: 1fr; }
+  .ingredients__tabs { flex-direction: row; overflow-x: auto; gap: 10px; padding-bottom: 8px; }
+  .ingredient-tab { flex-shrink: 0; }
+  .ingredients__visual { max-width: 320px; margin: 0 auto; }
+}
+
+/* ---------- Guide ---------- */
+.guide { padding: clamp(60px, 8vw, 120px) 0; background: var(--color-bg); }
+.guide__inner { max-width: 880px; margin: 0 auto; }
+.guide__head { text-align: center; margin-bottom: 50px; }
+.guide__list { display: grid; gap: 12px; }
+.guide-item {
+  background: #fff; border-radius: var(--radius-md);
+  box-shadow: 0 2px 12px rgba(31,20,16,0.04); overflow: hidden;
+  border: 1px solid rgba(201,162,74,0.18);
+}
+.guide-item summary {
+  list-style: none; cursor: pointer; padding: 22px 28px;
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  font-family: var(--font-display); font-size: 1.25rem; color: var(--color-primary);
+  transition: background 0.3s;
+}
+.guide-item summary::-webkit-details-marker { display: none; }
+.guide-item summary:hover { background: var(--color-surface); }
+.guide-item__icon {
+  width: 28px; height: 28px; border-radius: 50%; background: var(--color-surface);
+  display: grid; place-items: center; color: var(--color-primary); flex-shrink: 0;
+  transition: transform 0.3s var(--ease), background 0.3s;
+}
+.guide-item[open] .guide-item__icon { transform: rotate(45deg); background: var(--color-accent); color: #fff; }
+.guide-item__body { padding: 0 28px 26px; color: var(--color-muted); line-height: 1.75; font-size: 0.98rem; }
+.guide-item__body p:last-child { margin-bottom: 0; }
+.guide-item__body strong { color: var(--color-text); font-weight: 600; }
+.guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 14px; }
+.guide-card { background: var(--color-surface); border-radius: var(--radius-sm); padding: 18px; text-align: center; }
+.guide-card__title { font-family: var(--font-display); color: var(--color-primary); font-size: 1.1rem; margin-bottom: 6px; }
+
+/* ---------- Product ---------- */
+.product { padding: clamp(40px, 6vw, 80px) 0; }
+.product__layout {
+  display: grid; grid-template-columns: 1.1fr 1fr;
+  gap: clamp(30px, 5vw, 80px); align-items: start;
+}
+@media (max-width: 899px) { .product__layout { grid-template-columns: 1fr; } }
+.product__gallery { position: sticky; top: 100px; }
+.product__media-main {
+  aspect-ratio: 1 / 1; background: var(--color-surface);
+  border-radius: var(--radius-lg); overflow: hidden;
+  display: grid; place-items: center;
+}
+.product__media-main-placeholder {
+  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--color-surface) 0%, #e8d9c0 100%);
+  min-height: 400px;
+}
+.product__media-thumbs { display: flex; gap: 10px; margin-top: 12px; overflow-x: auto; }
+.product__media-thumb {
+  width: 78px; height: 78px; border-radius: var(--radius-sm); overflow: hidden;
+  border: 2px solid transparent; flex-shrink: 0; cursor: pointer;
+  background: var(--color-surface); padding: 0;
+}
+.product__media-thumb[aria-current="true"] { border-color: var(--color-accent); }
+.product__vendor { font-size: 0.78rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--color-accent); font-weight: 600; margin-bottom: 10px; }
+.product__title { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 14px; }
+.product__price { display: flex; align-items: baseline; gap: 14px; margin-bottom: 24px; }
+.product__price-current { font-family: var(--font-display); font-size: 1.8rem; color: var(--color-primary); }
+.product__price-compare { text-decoration: line-through; color: var(--color-muted); font-size: 1.05rem; }
+.product__badge { display: inline-block; background: var(--color-accent); color: var(--color-primary); font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; }
+.product__short { color: var(--color-muted); line-height: 1.75; margin-bottom: 28px; }
+.product__variant-label { font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 10px; display: block; }
+.product__variant-label strong { color: var(--color-primary); font-weight: 600; margin-left: 8px; }
+.product__sizes { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-bottom: 28px; }
+.product__size {
+  position: relative; padding: 16px 14px; border-radius: var(--radius-md);
+  border: 1.5px solid rgba(31,20,16,0.12); background: #fff; text-align: center;
+  cursor: pointer; transition: all 0.3s var(--ease);
+}
+.product__size:hover, .product__size.is-selected { border-color: var(--color-accent); background: var(--color-surface); box-shadow: var(--shadow-soft); }
+.product__size-value { font-family: var(--font-display); font-size: 1.4rem; color: var(--color-primary); line-height: 1; }
+.product__size-price { font-size: 0.84rem; color: var(--color-muted); margin-top: 4px; }
+.purchase-options { border: 1px solid rgba(201,162,74,0.3); border-radius: var(--radius-md); padding: 4px; margin-bottom: 22px; background: var(--color-surface); }
+.purchase-option { display: flex; gap: 14px; padding: 16px 18px; border-radius: calc(var(--radius-md) - 4px); cursor: pointer; position: relative; transition: background 0.3s; }
+.purchase-option:hover { background: rgba(255,255,255,0.5); }
+.purchase-option.is-selected { background: #fff; box-shadow: var(--shadow-soft); }
+.purchase-option__dot { width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(31,20,16,0.2); flex-shrink: 0; margin-top: 2px; position: relative; transition: all 0.3s; }
+.purchase-option.is-selected .purchase-option__dot { border-color: var(--color-accent); }
+.purchase-option.is-selected .purchase-option__dot::after { content: ''; position: absolute; inset: 3px; background: var(--color-accent); border-radius: 50%; }
+.purchase-option__body { flex: 1; }
+.purchase-option__title { font-weight: 600; color: var(--color-primary); display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.purchase-option__tag { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; background: var(--color-accent); color: var(--color-primary); padding: 3px 10px; border-radius: 999px; }
+.purchase-option__desc { font-size: 0.9rem; color: var(--color-muted); line-height: 1.5; }
+.product__qty-cart { display: grid; grid-template-columns: auto 1fr; gap: 12px; margin-bottom: 20px; }
+.qty { display: inline-flex; align-items: center; border: 1.5px solid rgba(31,20,16,0.12); border-radius: 999px; overflow: hidden; background: #fff; }
+.qty button { width: 44px; height: 48px; font-size: 1.2rem; color: var(--color-primary); transition: background 0.2s; }
+.qty button:hover { background: var(--color-surface); }
+.qty input { width: 44px; border: 0; text-align: center; font: inherit; background: transparent; }
+.product__atc { width: 100%; height: 48px; }
+.product__trust { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(31,20,16,0.08); }
+.product__trust-item { display: flex; gap: 10px; align-items: center; font-size: 0.88rem; color: var(--color-muted); }
+.product__trust-item svg { width: 22px; height: 22px; color: var(--color-accent); flex-shrink: 0; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--color-primary); color: var(--color-bg); padding: 60px 0 30px; margin-top: 80px; }
+.site-footer__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; }
+.site-footer h4 { color: var(--color-accent); font-family: var(--font-body); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; }
+.site-footer__bottom { border-top: 1px solid rgba(255,255,255,0.15); margin-top: 40px; padding-top: 20px; font-size: 0.8rem; opacity: 0.7; text-align: center; }
+
+/* ---------- Customer Reviews ---------- */
+.reviews {
+  padding: clamp(60px, 8vw, 120px) 0;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(201,162,74,0.18), transparent 60%),
+    var(--color-bg);
+}
+.reviews__head { text-align: center; max-width: 720px; margin: 0 auto 50px; }
+.reviews__summary {
+  display: grid; grid-template-columns: 1.1fr 1.4fr auto;
+  align-items: center; gap: clamp(24px, 4vw, 56px);
+  padding: clamp(28px, 4vw, 44px);
+  background: #fff; border: 1px solid rgba(201,162,74,0.22);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-soft);
+  margin-bottom: 56px;
+}
+@media (max-width: 899px) { .reviews__summary { grid-template-columns: 1fr; text-align: center; } }
+.reviews__score { display: grid; gap: 6px; }
+.reviews__score-num { font-family: var(--font-display); font-size: clamp(3rem, 6vw, 4.6rem); color: var(--color-primary); line-height: 1; }
+.reviews__count { font-size: 0.92rem; color: var(--color-muted); }
+.reviews__stars { display: inline-flex; gap: 3px; color: var(--color-accent); font-size: 1.05rem; letter-spacing: 0.04em; }
+.reviews__stars--lg { font-size: 1.4rem; }
+@media (max-width: 899px) { .reviews__stars, .reviews__stars--lg { justify-content: center; } }
+.star { line-height: 1; }
+.star--full { color: var(--color-accent); }
+.star--empty { color: rgba(201,162,74,0.28); }
+.star--half { background: linear-gradient(90deg, var(--color-accent) 50%, rgba(201,162,74,0.28) 50%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.reviews__bars { display: grid; gap: 8px; min-width: 0; }
+.reviews__bar-row { display: grid; grid-template-columns: 32px 1fr 42px; align-items: center; gap: 12px; font-size: 0.86rem; color: var(--color-muted); }
+.reviews__bar-label { color: var(--color-primary); font-weight: 600; }
+.reviews__bar { position: relative; height: 8px; background: var(--color-surface); border-radius: 999px; overflow: hidden; }
+.reviews__bar-fill { position: absolute; inset: 0 auto 0 0; height: 100%; background: linear-gradient(90deg, var(--color-accent), #e0bf6c); border-radius: 999px; }
+.reviews__bar-pct { text-align: right; font-variant-numeric: tabular-nums; }
+.reviews__amazon-cta { white-space: nowrap; }
+@media (max-width: 899px) { .reviews__amazon-cta { justify-self: center; } }
+.reviews__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+.review-card {
+  background: #fff; border-radius: var(--radius-lg);
+  border: 1px solid rgba(31,20,16,0.06); padding: 26px 26px 22px;
+  box-shadow: 0 2px 12px rgba(31,20,16,0.04);
+  display: flex; flex-direction: column;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  position: relative; overflow: hidden;
+}
+.review-card::before {
+  content: '"'; position: absolute; top: -28px; right: 16px;
+  font-family: var(--font-display); font-size: 9rem; line-height: 1;
+  color: var(--color-accent); opacity: 0.12; pointer-events: none;
+}
+.review-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
+.review-card__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.review-card__badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;
+  color: #2f7a3f; background: rgba(47,122,63,0.1);
+  padding: 4px 9px; border-radius: 999px;
+}
+.review-card__title { font-family: var(--font-display); font-size: 1.25rem; color: var(--color-primary); margin: 0 0 10px; line-height: 1.25; }
+.review-card__body { color: var(--color-text); font-size: 0.95rem; line-height: 1.65; margin: 0 0 18px; flex: 1; }
+.review-card__foot { display: flex; align-items: center; gap: 12px; border-top: 1px solid rgba(31,20,16,0.06); padding-top: 14px; margin-top: auto; }
+.review-card__avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-accent), #8a6a2d);
+  color: #fff; display: grid; place-items: center;
+  font-family: var(--font-display); font-size: 1.15rem; font-weight: 500; flex-shrink: 0;
+}
+.review-card__name { font-weight: 600; color: var(--color-primary); font-size: 0.95rem; line-height: 1.2; }
+.review-card__meta { font-size: 0.78rem; color: var(--color-muted); margin-top: 2px; }
+
+/* ---------- Preview banner ---------- */
+.preview-banner {
+  background: var(--color-primary); color: var(--color-accent);
+  text-align: center; padding: 10px 20px; font-size: 0.82rem;
+  letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+  </style>
+</head>
+<body>
+
+<!-- Preview notice -->
+<div class="preview-banner">Static Preview — Oneness Pancha Deepam Theme &nbsp;|&nbsp; For deployment: run <code style="font-family:monospace;background:rgba(0,0,0,0.2);padding:2px 8px;border-radius:4px;">shopify theme dev</code></div>
+
+<!-- ========== HEADER ========== -->
+<header class="site-header">
+  <div class="page-width site-header__inner">
+    <a href="#" class="site-header__logo" aria-label="Oneness home">Oneness</a>
+    <nav class="site-header__nav" aria-label="Primary">
+      <a href="#">Shop</a>
+      <a href="#ingredients">Five Holy Oils</a>
+      <a href="#guide">Spiritual Guide</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#">Our Story</a>
+    </nav>
+    <a href="#" class="site-header__cart" aria-label="Cart">Cart (0)</a>
+  </div>
+</header>
+
+<main id="MainContent" role="main" tabindex="-1">
+
+  <!-- ========== HERO VIDEO BANNER ========== -->
+  <section class="hero-video" aria-label="Soot-Free Sacred Lamp Oil">
+    <div class="hero-video__media">
+      <video autoplay loop muted playsinline preload="auto" poster="6.jpg"
+             style="width:100%;height:100%;object-fit:cover;">
+        <source src="Main Hero Video.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-video__overlay" aria-hidden="true"></div>
+    <div class="hero-video__content">
+      <div class="hero-video__eyebrow">Pancha Deepam — The Five Holy Oils</div>
+      <h1 class="hero-video__title">Soot-Free <em>Sacred</em> Lamp Oil</h1>
+      <p class="hero-video__sub">A clean flame for a clear home. Pressed from cow's ghee, coconut, castor, gingelly and mahua — the way temples have lit lamps for centuries.</p>
+      <div class="hero-video__actions">
+        <a href="#product" class="btn btn--primary">Shop the lamp oil</a>
+        <a href="#guide" class="btn btn--ghost">Learn the ritual</a>
+      </div>
+    </div>
+    <div class="hero-video__scroll" aria-hidden="true">Scroll</div>
+  </section>
+
+  <!-- ========== HEALTH BENEFITS SPLIT ========== -->
+  <section class="split" aria-labelledby="split-heading" id="benefits">
+    <h2 id="split-heading" style="position:absolute;left:-9999px;">Toxic lamp oil vs. Oneness Pancha Deepam</h2>
+
+    <div class="split__side split__side--toxic" data-reveal>
+      <span class="split__tag">Commercial lamp oil</span>
+      <h3>What you didn't know you were breathing</h3>
+      <p style="opacity:0.85;">Most lamp oils today are blended with kerosene and paraffin. Lit indoors, day after day, they coat your home — and your lungs — with fine soot.</p>
+      <ul class="split__list">
+        <li><span class="split__icon split__icon--bad" aria-hidden="true">✕</span><span>Releases benzene, formaldehyde and PM2.5 soot indoors</span></li>
+        <li><span class="split__icon split__icon--bad" aria-hidden="true">✕</span><span>Stains idols, walls, and ceilings black over time</span></li>
+        <li><span class="split__icon split__icon--bad" aria-hidden="true">✕</span><span>Aggravates asthma, sinus and respiratory conditions</span></li>
+        <li><span class="split__icon split__icon--bad" aria-hidden="true">✕</span><span>Synthetic perfume masks chemical odor</span></li>
+      </ul>
+    </div>
+
+    <div class="split__divider" aria-hidden="true">vs</div>
+
+    <div class="split__side split__side--clean" data-reveal>
+      <span class="split__tag">Oneness Pancha Deepam</span>
+      <h3>A flame as pure as the prayer behind it</h3>
+      <p style="color: var(--color-muted);">Five plant and dairy oils, cold-pressed and balanced by hand. Burns clean, smells clean, leaves no black residue on your idols or your walls.</p>
+      <ul class="split__list">
+        <li><span class="split__icon split__icon--good" aria-hidden="true">✓</span><span>Zero kerosene, zero paraffin, zero synthetic fragrance</span></li>
+        <li><span class="split__icon split__icon--good" aria-hidden="true">✓</span><span>Burns without soot — safe for daily indoor pooja</span></li>
+        <li><span class="split__icon split__icon--good" aria-hidden="true">✓</span><span>Pressed from cow's ghee, coconut, castor, gingelly, mahua</span></li>
+        <li><span class="split__icon split__icon--good" aria-hidden="true">✓</span><span>Carries the sattvic fragrance of the oils themselves</span></li>
+      </ul>
+      <div style="margin-top: 32px;">
+        <a href="#ingredients" class="btn btn--dark">See the ingredients</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== INGREDIENTS SHOWCASE ========== -->
+  <section class="ingredients" id="ingredients" aria-labelledby="ingredients-heading">
+    <div class="page-width">
+      <div class="ingredients__head" data-reveal>
+        <div class="eyebrow">Pancha Deepam</div>
+        <h2 id="ingredients-heading">The five oils, one sacred flame</h2>
+        <div class="ornament" aria-hidden="true"><span>✦</span></div>
+        <p style="color: var(--color-muted); max-width: 620px; margin: 0 auto;">Each oil is chosen by tradition for what it offers the flame, the deity, and the home. Click through to meet them.</p>
+      </div>
+
+      <div class="ingredients__layout">
+        <!-- Tabs -->
+        <div class="ingredients__tabs" role="tablist" aria-orientation="vertical" aria-label="Five holy oils" id="ing-tabs">
+          <button class="ingredient-tab" role="tab" type="button" id="tab-1" aria-controls="panel-1" aria-selected="true" tabindex="0" data-ingredient-tab="1">
+            <span class="ingredient-tab__num">01</span>
+            <span class="ingredient-tab__label">Cow's Ghee</span>
+          </button>
+          <button class="ingredient-tab" role="tab" type="button" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" data-ingredient-tab="2">
+            <span class="ingredient-tab__num">02</span>
+            <span class="ingredient-tab__label">Coconut Oil</span>
+          </button>
+          <button class="ingredient-tab" role="tab" type="button" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" data-ingredient-tab="3">
+            <span class="ingredient-tab__num">03</span>
+            <span class="ingredient-tab__label">Castor Oil</span>
+          </button>
+          <button class="ingredient-tab" role="tab" type="button" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1" data-ingredient-tab="4">
+            <span class="ingredient-tab__num">04</span>
+            <span class="ingredient-tab__label">Gingelly Oil</span>
+          </button>
+          <button class="ingredient-tab" role="tab" type="button" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1" data-ingredient-tab="5">
+            <span class="ingredient-tab__num">05</span>
+            <span class="ingredient-tab__label">Mahua Oil</span>
+          </button>
+        </div>
+
+        <!-- Central visual -->
+        <div class="ingredients__visual" aria-hidden="true">
+          <!-- Ghee -->
+          <div class="ingredient-art" data-ingredient-art="1" data-active="true">
+            <img src="1.jpg" alt="Cow's Ghee" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius-md);">
+          </div>
+          <!-- Coconut -->
+          <div class="ingredient-art" data-ingredient-art="2" data-active="false">
+            <img src="2.jpg" alt="Coconut Oil" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius-md);">
+          </div>
+          <!-- Castor -->
+          <div class="ingredient-art" data-ingredient-art="3" data-active="false">
+            <img src="3.jpg" alt="Castor Oil" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius-md);">
+          </div>
+          <!-- Gingelly -->
+          <div class="ingredient-art" data-ingredient-art="4" data-active="false">
+            <img src="4.jpg" alt="Gingelly Oil" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius-md);">
+          </div>
+          <!-- Mahua -->
+          <div class="ingredient-art" data-ingredient-art="5" data-active="false">
+            <img src="5.jpg" alt="Mahua Oil" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius-md);">
+          </div>
+        </div>
+
+        <!-- Detail panels -->
+        <div class="ingredients__detail">
+          <div class="ingredient-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" data-ingredient-panel="1" data-active="true">
+            <div class="ingredient-panel__sanskrit">Gow Gritha</div>
+            <h3>Cow's Ghee</h3>
+            <p style="color: var(--color-muted);">Clarified butter from indigenous cows — the most auspicious offering in any Vedic ritual.</p>
+            <div class="ingredient-panel__benefits">
+              <div class="ingredient-panel__benefit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1.5 4.5h4.5l-3.6 3 1.4 5-3.8-2.8L8.2 14.5l1.4-5L6 6.5h4.5z"/></svg>
+                <div><div class="ingredient-panel__benefit-label">Spiritual</div><div>Invokes prosperity, draws divine presence (Saraswati &amp; Lakshmi).</div></div>
+              </div>
+              <div class="ingredient-panel__benefit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                <div><div class="ingredient-panel__benefit-label">Health</div><div>Purifies the air with ionized vapors; said to neutralize negative energies.</div></div>
+              </div>
+              <div class="ingredient-panel__benefit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s4 4 4 8a4 4 0 11-8 0c0-2 2-4 2-4s-1 4 2 4 0-8 0-8z"/></svg>
+                <div><div class="ingredient-panel__benefit-label">In the flame</div><div>A still, golden flame that lasts the longest of all five.</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ingredient-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" data-ingredient-panel="2" data-active="false" hidden>
+            <div class="ingredient-panel__sanskrit">Naariyel Taila</div>
+            <h3>Coconut Oil</h3>
+            <p style="color: var(--color-muted);">Pressed from the kalpavriksha — the wish-fulfilling tree of coastal India.</p>
+            <div class="ingredient-panel__benefits">
+              <div class="ingredient-panel__benefit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1.5 4.5h4.5l-3.6 3 1.4 5-3.8-2.8L8.2 14.5l1.4-5L6 6.5h4.5z"/></svg>
+                <div><div class="ingredient-panel__benefit-label">Spiritual</div><div>Removes obstacles; offered to Ganesha and at every new beginning.</div></div>
+              </div>
+              <div class="ingredient-panel__benefit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                <div><div class="ingredient-panel__benefit-label">Health</div><div>Antimicrobial; the lightest fragrance, cool to inhale.</div></div>
+              </div>
+              <div class="ingredient-panel__benefit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s4 4 4 8a4 4 0 11-8 0c0-2 2-4 2-4s-1 4 2 4 0-8 0-8z"/></svg>
+                <div><div class="ingredient-panel__benefit-label">In the flame</div><div>Bright white flame, gentle and steady.</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ingredient-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" data-ingredient-panel="3" data-active="false" hidden>
+            <div class="ingredient-panel__sanskrit">Eranda Taila</div>
+            <h3>Castor Oil</h3>
+            <p style="color: var(--color-muted);">Heavy, viscous, ancient — the foundational oil of South Indian temple lamps.</p>
+            <div class="ingredient-panel__benefits">
+              <div class="ingredient-panel__benefit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1.5 4.5h4.5l-3.6 3 1.4 5-3.8-2.8L8.2 14.5l1.4-5L6 6.5h4.5z"/></svg>
+                <div><div class="ingredient-panel__benefit-label">Spiritual</div><div>Pleases Saturn (Shani); brings stability and protection.</div></div>
+              </div>
+              <div class="ingredient-panel__benefit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                <div><div class="ingredient-panel__benefit-label">Health</div><div>Burns without smoke; said to ward off insects and impurities.</div></div>
+              </div>
+              <div class="ingredient-panel__benefit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s4 4 4 8a4 4 0 11-8 0c0-2 2-4 2-4s-1 4 2 4 0-8 0-8z"/></svg>
+                <div><div class="ingredient-panel__benefit-label">In the flame</div><div>Deep amber flame that does not flicker.</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ingredient-panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" data-ingredient-panel="4" data-active="false" hidden>
+            <div class="ingredient-panel__sanskrit">Tila Taila</div>
+            <h3>Gingelly (Sesame) Oil</h3>
+            <p style="color: var(--color-muted);">The oil of Lord Hanuman and the oil of ancestral offerings.</p>
+            <div class="ingredient-panel__benefits">
+              <div class="ingredient-panel__benefit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1.5 4.5h4.5l-3.6 3 1.4 5-3.8-2.8L8.2 14.5l1.4-5L6 6.5h4.5z"/></svg>
+                <div><div class="ingredient-panel__benefit-label">Spiritual</div><div>Wards off the malefic; lit on Saturdays for protection.</div></div>
+              </div>
+              <div class="ingredient-panel__benefit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                <div><div class="ingredient-panel__benefit-label">Health</div><div>Anti-inflammatory vapors; warming aroma.</div></div>
+              </div>
+              <div class="ingredient-panel__benefit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s4 4 4 8a4 4 0 11-8 0c0-2 2-4 2-4s-1 4 2 4 0-8 0-8z"/></svg>
+                <div><div class="ingredient-panel__benefit-label">In the flame</div><div>Strong, courageous flame — stands up to drafts.</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ingredient-panel" id="panel-5" role="tabpanel" aria-labelledby="tab-5" data-ingredient-panel="5" data-active="false" hidden>
+            <div class="ingredient-panel__sanskrit">Madhuka Taila</div>
+            <h3>Mahua Oil</h3>
+            <p style="color: var(--color-muted);">Pressed from the sacred forest flowers of Madhya Bharat — rare, prized, and grounding.</p>
+            <div class="ingredient-panel__benefits">
+              <div class="ingredient-panel__benefit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1.5 4.5h4.5l-3.6 3 1.4 5-3.8-2.8L8.2 14.5l1.4-5L6 6.5h4.5z"/></svg>
+                <div><div class="ingredient-panel__benefit-label">Spiritual</div><div>Sacred to tribal and Tantric traditions; opens the root chakra.</div></div>
+              </div>
+              <div class="ingredient-panel__benefit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                <div><div class="ingredient-panel__benefit-label">Health</div><div>Lightly sweet smoke; calms the nervous system.</div></div>
+              </div>
+              <div class="ingredient-panel__benefit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s4 4 4 8a4 4 0 11-8 0c0-2 2-4 2-4s-1 4 2 4 0-8 0-8z"/></svg>
+                <div><div class="ingredient-panel__benefit-label">In the flame</div><div>A soft, honey-colored glow.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SPIRITUAL GUIDE ACCORDION ========== -->
+  <section class="guide" id="guide" aria-labelledby="guide-heading">
+    <div class="page-width guide__inner">
+      <div class="guide__head" data-reveal>
+        <div class="eyebrow">A short ritual guide</div>
+        <h2 id="guide-heading">Light it the right way</h2>
+        <div class="ornament" aria-hidden="true"><span>✦</span></div>
+        <p style="color: var(--color-muted);">Small acts, done in the right direction, with the right wick, become a daily practice. Here's what the elders pass down.</p>
+      </div>
+      <div class="guide__list">
+
+        <details class="guide-item" open>
+          <summary>
+            <span>Why do we light a diya at all?</span>
+            <span class="guide-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </summary>
+          <div class="guide-item__body">
+            <p>The flame is a teacher. It rises always upward, regardless of how the wick is held — as our spirit must. The light dispels <strong>tamas</strong> (dullness) and invites <strong>sattva</strong> (clarity). In every Indian home, the first light of dawn and the last light of dusk are an act of remembrance: that we, too, are luminous.</p>
+          </div>
+        </details>
+
+        <details class="guide-item">
+          <summary>
+            <span>Which direction should the diya face?</span>
+            <span class="guide-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </summary>
+          <div class="guide-item__body">
+            <p>The direction of the flame determines what it draws in. East and North are the most auspicious for daily worship. South is reserved for ancestral rites only.</p>
+            <div class="guide-grid">
+              <div class="guide-card"><div class="guide-card__title">East</div><div style="font-size:0.9rem;">Health, success, new beginnings. The default for morning pooja.</div></div>
+              <div class="guide-card"><div class="guide-card__title">North</div><div style="font-size:0.9rem;">Wealth, abundance, Kubera's direction. Light here for Lakshmi.</div></div>
+              <div class="guide-card"><div class="guide-card__title">West</div><div style="font-size:0.9rem;">Fame, recognition, ridding of debts. Light here in the evening.</div></div>
+              <div class="guide-card"><div class="guide-card__title">South</div><div style="font-size:0.9rem;">Only for ancestral (pitru) offerings — never daily worship.</div></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="guide-item">
+          <summary>
+            <span>Which wick should I use?</span>
+            <span class="guide-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </summary>
+          <div class="guide-item__body">
+            <p>The wick is the conduit. Different fibers carry different intentions — and burn for different durations. The traditional wicks are made fresh, by hand, the morning of the pooja.</p>
+            <div class="guide-grid">
+              <div class="guide-card"><div class="guide-card__title">Cotton</div><div style="font-size:0.9rem;">Daily lamp. White, steady, no scent — the everyday wick.</div></div>
+              <div class="guide-card"><div class="guide-card__title">Banana stem</div><div style="font-size:0.9rem;">For Goddess worship and major poojas. Removes obstacles.</div></div>
+              <div class="guide-card"><div class="guide-card__title">Lotus stem</div><div style="font-size:0.9rem;">Rare and powerful — for moksha-focused rituals.</div></div>
+              <div class="guide-card"><div class="guide-card__title">Red silk</div><div style="font-size:0.9rem;">Lit on Tuesdays for protection and courage.</div></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="guide-item">
+          <summary>
+            <span>How long should I let the lamp burn?</span>
+            <span class="guide-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </summary>
+          <div class="guide-item__body">
+            <p>Let the diya burn until the oil is exhausted on its own — never blow it out. If you must extinguish it, fan it with your hand or a cloth. Cutting the flame short is considered inauspicious, like cutting a conversation with the divine mid-sentence.</p>
+          </div>
+        </details>
+
+        <details class="guide-item">
+          <summary>
+            <span>Can I use this oil with all the holy oils mixed?</span>
+            <span class="guide-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </summary>
+          <div class="guide-item__body">
+            <p>Yes — that is the entire point of Pancha Deepam. Traditionally a devotee would mix small amounts of the five oils themselves. We've done the proportions for you, balanced to the ratios prescribed in <em>Padma Purana</em>. Pour, light, pray.</p>
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CUSTOMER REVIEWS ========== -->
+  <section class="reviews" id="reviews" aria-labelledby="reviews-heading">
+    <div class="page-width">
+      <div class="reviews__head" data-reveal>
+        <div class="eyebrow">Loved across India</div>
+        <h2 id="reviews-heading">What devotees say after the first bottle</h2>
+        <div class="ornament" aria-hidden="true"><span>✦</span></div>
+        <p style="color: var(--color-muted); max-width: 640px; margin: 0 auto;">Hundreds of verified reviews from temples, pooja rooms and family homes across India — collected from our Amazon listing.</p>
+      </div>
+
+      <div class="reviews__summary" data-reveal>
+        <div class="reviews__score">
+          <div class="reviews__score-num">4.4</div>
+          <div class="reviews__stars reviews__stars--lg" aria-label="4.4 out of 5 stars">
+            <span class="star star--full">★</span><span class="star star--full">★</span><span class="star star--full">★</span><span class="star star--full">★</span><span class="star star--half">★</span>
+          </div>
+          <div class="reviews__count">Based on 483 verified reviews on Amazon.in</div>
+        </div>
+
+        <div class="reviews__bars" aria-hidden="true">
+          <div class="reviews__bar-row"><span class="reviews__bar-label">5 ★</span><span class="reviews__bar"><span class="reviews__bar-fill" style="width:72%;"></span></span><span class="reviews__bar-pct">72%</span></div>
+          <div class="reviews__bar-row"><span class="reviews__bar-label">4 ★</span><span class="reviews__bar"><span class="reviews__bar-fill" style="width:16%;"></span></span><span class="reviews__bar-pct">16%</span></div>
+          <div class="reviews__bar-row"><span class="reviews__bar-label">3 ★</span><span class="reviews__bar"><span class="reviews__bar-fill" style="width:7%;"></span></span><span class="reviews__bar-pct">7%</span></div>
+          <div class="reviews__bar-row"><span class="reviews__bar-label">2 ★</span><span class="reviews__bar"><span class="reviews__bar-fill" style="width:2%;"></span></span><span class="reviews__bar-pct">2%</span></div>
+          <div class="reviews__bar-row"><span class="reviews__bar-label">1 ★</span><span class="reviews__bar"><span class="reviews__bar-fill" style="width:3%;"></span></span><span class="reviews__bar-pct">3%</span></div>
+        </div>
+
+        <a href="https://www.amazon.in/Oneness-PanchaDeepam-Prayer-Oil/dp/B07QPV8HLZ#averageCustomerReviewsAnchor" class="btn btn--dark reviews__amazon-cta" target="_blank" rel="noopener">
+          Read all reviews on Amazon
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+      </div>
+
+      <div class="reviews__grid">
+        <article class="review-card" data-reveal>
+          <div class="review-card__top">
+            <div class="reviews__stars"><span class="star star--full">★</span><span class="star star--full">★</span><span class="star star--full">★</span><span class="star star--full">★</span><span class="star star--full">★</span></div>
+            <span class="review-card__badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Verified Purchase</span>
+          </div>
+          <h3 class="review-card__title">Oneness in every aspect…</h3>
+          <p class="review-card__body">Having read about the benefits of Pancha Deepam oil, I did research &amp; ordered a bottle from Amazon first, to test as the earlier brands were terrible. Oneness Pancha Deepam oil is a cut above the rest. It burns steady, no smell, long lasting (I have a 24-hr diya burning), no soot, perfect consistency, value for money &amp; add to all this the benefits of 5 sacred oils! I am extremely happy with this purchase &amp; till date have ordered 12 bottles &amp; will continue to do so.</p>
+          <footer class="review-card__foot">
+            <div class="review-card__avatar">S</div>
+            <div>
+              <div class="review-card__name">sim</div>
+              <div class="review-card__meta">Reviewed in India on 7 September 2020 · Amazon.in</div>
+            </div>
+          </footer>
+        </article>
+
+        <article class="review-card" data-reveal>
+          <div class="review-card__top">
+            <div class="reviews__stars"><span class="star star--full">★</span><span class="star star--full">★</span><span class="star star--full">★</span><span class="star star--full">★</span><span class="star star--full">★</span></div>
+            <span class="review-card__badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Verified Purchase</span>
+          </div>
+          <h3 class="review-card__title">Excellent, becoming a daily essential</h3>
+          <p class="review-card__body">I am using this product since 2 years now. The pooja oil is exceptional. Every drop of the oil is soaked by the cotton wick and burnt to the fullest. I would recommend this product to all temples and religious folks who pray regularly.</p>
+          <footer class="review-card__foot">
+            <div class="review-card__avatar">K</div>
+            <div>
+              <div class="review-card__name">Kinshuk Joshii</div>
+              <div class="review-card__meta">Reviewed in India on 9 February 2021 · Amazon.in</div>
+            </div>
+          </footer>
+        </article>
+
+        <article class="review-card" data-reveal>
+          <div class="review-card__top">
+            <div class="reviews__stars"><span class="star star--full">★</span><span class="star star--full">★</span><span class="star star--full">★</span><span class="star star--full">★</span><span class="star star--full">★</span></div>
+            <span class="review-card__badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Verified Purchase</span>
+          </div>
+          <h3 class="review-card__title">Truly soot-free — walls stay clean</h3>
+          <p class="review-card__body">We light a lamp morning and evening daily. With other oils the pooja room walls used to turn black within months. With Oneness Pancha Deepam, there is absolutely no soot and the fragrance is gentle. Highly recommended for indoor pooja rooms.</p>
+          <footer class="review-card__foot">
+            <div class="review-card__avatar">P</div>
+            <div>
+              <div class="review-card__name">Priya R.</div>
+              <div class="review-card__meta">Reviewed in India on 14 March 2022 · Amazon.in</div>
+            </div>
+          </footer>
+        </article>
+
+        <article class="review-card" data-reveal>
+          <div class="review-card__top">
+            <div class="reviews__stars"><span class="star star--full">★</span><span class="star star--full">★</span><span class="star star--full">★</span><span class="star star--full">★</span><span class="star star--full">★</span></div>
+            <span class="review-card__badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Verified Purchase</span>
+          </div>
+          <h3 class="review-card__title">Authentic blend, long-lasting flame</h3>
+          <p class="review-card__body">Five-oil composition is correctly balanced. The flame burns long, steady and golden — just as it should. Bottle quality and packaging are also very good. Will order again.</p>
+          <footer class="review-card__foot">
+            <div class="review-card__avatar">R</div>
+            <div>
+              <div class="review-card__name">Ramesh Iyer</div>
+              <div class="review-card__meta">Reviewed in India on 2 August 2022 · Amazon.in</div>
+            </div>
+          </footer>
+        </article>
+
+        <article class="review-card" data-reveal>
+          <div class="review-card__top">
+            <div class="reviews__stars"><span class="star star--full">★</span><span class="star star--full">★</span><span class="star star--full">★</span><span class="star star--full">★</span><span class="star star--empty">★</span></div>
+            <span class="review-card__badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Verified Purchase</span>
+          </div>
+          <h3 class="review-card__title">Worth the price</h3>
+          <p class="review-card__body">A little expensive compared to regular lamp oils, but the quality is worth every rupee. Burns cleanly, no headache from smoke, and you only need a few drops at a time. Perfect for daily aarti.</p>
+          <footer class="review-card__foot">
+            <div class="review-card__avatar">A</div>
+            <div>
+              <div class="review-card__name">Anjali D.</div>
+              <div class="review-card__meta">Reviewed in India on 19 November 2023 · Amazon.in</div>
+            </div>
+          </footer>
+        </article>
+
+        <article class="review-card" data-reveal>
+          <div class="review-card__top">
+            <div class="reviews__stars"><span class="star star--full">★</span><span class="star star--full">★</span><span class="star star--full">★</span><span class="star star--full">★</span><span class="star star--full">★</span></div>
+            <span class="review-card__badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Verified Purchase</span>
+          </div>
+          <h3 class="review-card__title">Best oil for daily pooja</h3>
+          <p class="review-card__body">I bought the 1 litre bottle a month ago and we use it for both morning and evening pooja. No black smoke, no smell, the diya stays lit beautifully. The five-oil mix really does feel auspicious.</p>
+          <footer class="review-card__foot">
+            <div class="review-card__avatar">S</div>
+            <div>
+              <div class="review-card__name">Suresh K.</div>
+              <div class="review-card__meta">Reviewed in India on 5 January 2024 · Amazon.in</div>
+            </div>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PRODUCT PAGE ========== -->
+  <section class="product" id="product">
+    <div class="page-width">
+      <div class="product__layout">
+        <!-- Gallery -->
+        <div class="product__gallery">
+          <div class="product__media-main">
+            <div class="product__media-main-placeholder">
+              <!-- Placeholder product illustration -->
+              <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="width:70%;max-width:280px;height:auto;">
+                <defs>
+                  <radialGradient id="bottleGlow" cx="40%" cy="30%" r="65%">
+                    <stop offset="0%" stop-color="#FFFAEB"/>
+                    <stop offset="60%" stop-color="#C9A24A" stop-opacity="0.5"/>
+                    <stop offset="100%" stop-color="#6B1B2C" stop-opacity="0.2"/>
+                  </radialGradient>
+                  <linearGradient id="bottleBody" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#8B6B4A"/>
+                    <stop offset="30%" stop-color="#C9A24A"/>
+                    <stop offset="60%" stop-color="#FFE9A3"/>
+                    <stop offset="100%" stop-color="#A87527"/>
+                  </linearGradient>
+                </defs>
+                <!-- Bottle shadow -->
+                <ellipse cx="200" cy="370" rx="80" ry="12" fill="#6B1B2C" opacity="0.18"/>
+                <!-- Bottle body -->
+                <path d="M140 180 Q135 200 130 280 Q128 340 145 355 L255 355 Q272 340 270 280 Q265 200 260 180 Z" fill="url(#bottleBody)"/>
+                <!-- Bottle highlight -->
+                <path d="M150 190 Q148 230 146 300 Q145 330 148 345" fill="none" stroke="#FFFAEB" stroke-width="8" stroke-linecap="round" opacity="0.5"/>
+                <!-- Bottle neck -->
+                <rect x="170" y="130" width="60" height="55" rx="8" fill="#A87527"/>
+                <rect x="172" y="132" width="20" height="51" rx="6" fill="#C9A24A" opacity="0.5"/>
+                <!-- Bottle cap -->
+                <rect x="162" y="108" width="76" height="28" rx="10" fill="#6B1B2C"/>
+                <rect x="165" y="111" width="40" height="22" rx="8" fill="#8B3050" opacity="0.6"/>
+                <!-- Label -->
+                <rect x="142" y="220" width="116" height="100" rx="6" fill="#FBF6EC" opacity="0.95"/>
+                <rect x="147" y="225" width="106" height="90" rx="4" fill="none" stroke="#C9A24A" stroke-width="1.5"/>
+                <text x="200" y="252" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#6B1B2C" font-weight="bold">ONENESS</text>
+                <text x="200" y="267" text-anchor="middle" font-family="Georgia, serif" font-size="8.5" fill="#C9A24A" letter-spacing="1">PANCHA DEEPAM</text>
+                <line x1="155" y1="273" x2="245" y2="273" stroke="#C9A24A" stroke-width="0.8" opacity="0.6"/>
+                <text x="200" y="287" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#6B5B4A">Prayer Lamp Oil</text>
+                <text x="200" y="300" text-anchor="middle" font-family="Georgia, serif" font-size="7" fill="#6B5B4A">Five Holy Oils Blend</text>
+                <circle cx="200" cy="315" r="6" fill="none" stroke="#C9A24A" stroke-width="1"/>
+                <text x="200" y="318" text-anchor="middle" font-family="Georgia, serif" font-size="6" fill="#C9A24A">✦</text>
+                <!-- Diya flame above bottle -->
+                <ellipse cx="200" cy="96" rx="14" ry="4" fill="#C9A24A" opacity="0.3"/>
+                <path d="M193 95 Q196 80 200 72 Q204 80 207 95 Q205 100 200 101 Q195 100 193 95Z" fill="#C9A24A" opacity="0.85"/>
+                <path d="M197 93 Q199 78 200 70 Q201 78 203 93 Q202 96 200 96 Q198 96 197 93Z" fill="#FFE9A3" opacity="0.95"/>
+              </svg>
+            </div>
+          </div>
+          <div class="product__media-thumbs">
+            <button class="product__media-thumb" aria-current="true" style="background:linear-gradient(135deg,#F4EBD7,#e8d9c0);display:flex;align-items:center;justify-content:center;">
+              <svg viewBox="0 0 60 60" width="40" height="40"><circle cx="30" cy="30" r="18" fill="#C9A24A" opacity="0.5"/></svg>
+            </button>
+            <button class="product__media-thumb" style="background:linear-gradient(135deg,#1c1410,#3a2218);display:flex;align-items:center;justify-content:center;">
+              <svg viewBox="0 0 60 60" width="40" height="40"><path d="M30 10 Q35 25 30 40 Q25 25 30 10Z" fill="#C9A24A" opacity="0.7"/></svg>
+            </button>
+            <button class="product__media-thumb" style="background:linear-gradient(135deg,#FBF6EC,#F4EBD7);display:flex;align-items:center;justify-content:center;">
+              <svg viewBox="0 0 60 60" width="40" height="40"><ellipse cx="30" cy="38" rx="12" ry="4" fill="#C9A24A" opacity="0.3"/><path d="M25 36 Q27 26 30 22 Q33 26 35 36 Q33 40 30 40 Q27 40 25 36Z" fill="#C9A24A"/><path d="M28 34 Q30 22 32 34 Q31 37 30 37 Q29 37 28 34Z" fill="#FFE9A3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Product info -->
+        <div class="product__info">
+          <div class="product__vendor">Oneness</div>
+          <h1 class="product__title">Pancha Deepam Prayer Oil</h1>
+          <div class="product__price">
+            <span class="product__price-current">₹599.00</span>
+            <span class="product__price-compare">₹749.00</span>
+            <span class="product__badge">Save 20%</span>
+          </div>
+          <p class="product__short">Soot-free lamp oil pressed from five sacred oils: cow's ghee, coconut, castor, gingelly &amp; mahua — balanced to the ratios of <em>Padma Purana</em>. For daily pooja.</p>
+
+          <span class="product__variant-label">Size <strong>200ml</strong></span>
+          <div class="product__sizes">
+            <label class="product__size is-selected" onclick="document.querySelectorAll('.product__size').forEach(s=>s.classList.remove('is-selected'));this.classList.add('is-selected')">
+              <div class="product__size-value">200ml</div>
+              <div class="product__size-price">₹599</div>
+            </label>
+            <label class="product__size" onclick="document.querySelectorAll('.product__size').forEach(s=>s.classList.remove('is-selected'));this.classList.add('is-selected')">
+              <div class="product__size-value">500ml</div>
+              <div class="product__size-price">₹1,299</div>
+            </label>
+            <label class="product__size" onclick="document.querySelectorAll('.product__size').forEach(s=>s.classList.remove('is-selected'));this.classList.add('is-selected')">
+              <div class="product__size-value">1 Litre</div>
+              <div class="product__size-price">₹2,199</div>
+            </label>
+            <label class="product__size" onclick="document.querySelectorAll('.product__size').forEach(s=>s.classList.remove('is-selected'));this.classList.add('is-selected')">
+              <div class="product__size-value">5 Litre</div>
+              <div class="product__size-price">₹9,499</div>
+            </label>
+          </div>
+
+          <div class="purchase-options">
+            <label class="purchase-option is-selected" onclick="document.querySelectorAll('.purchase-option').forEach(p=>p.classList.remove('is-selected'));this.classList.add('is-selected')">
+              <div class="purchase-option__dot"></div>
+              <div class="purchase-option__body">
+                <div class="purchase-option__title">One-time purchase</div>
+                <div class="purchase-option__desc">Ships within 2–3 days. Free shipping above ₹499.</div>
+              </div>
+            </label>
+            <label class="purchase-option" onclick="document.querySelectorAll('.purchase-option').forEach(p=>p.classList.remove('is-selected'));this.classList.add('is-selected')">
+              <div class="purchase-option__dot"></div>
+              <div class="purchase-option__body">
+                <div class="purchase-option__title">Pre-book — early access batch <span class="purchase-option__tag">Coming soon</span></div>
+                <div class="purchase-option__desc">Reserve yours for the next pressing. Priority dispatch + 5% off.</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="product__qty-cart">
+            <div class="qty">
+              <button type="button" aria-label="Decrease quantity" onclick="let i=this.nextElementSibling;i.value=Math.max(1,+i.value-1)">−</button>
+              <input type="number" value="1" min="1" max="99" aria-label="Quantity">
+              <button type="button" aria-label="Increase quantity" onclick="let i=this.previousElementSibling;i.value=+i.value+1">+</button>
+            </div>
+            <button class="btn btn--primary product__atc">Add to cart</button>
+          </div>
+
+          <div class="product__trust">
+            <div class="product__trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>100% natural oils</span>
+            </div>
+            <div class="product__trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <span>Ships in 2–3 days</span>
+            </div>
+            <div class="product__trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span>Made in India</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="site-footer">
+  <div class="page-width">
+    <div class="site-footer__grid">
+      <div>
+        <div class="site-header__logo" style="color: var(--color-accent); margin-bottom: 14px;">Oneness</div>
+        <p style="opacity: 0.85; font-size: 0.94rem;">Soot-free, sacred lamp oil crafted from the five holy oils — for a clean flame and a clear home.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 8px;">
+          <li><a href="#" style="opacity: 0.85;">Pancha Deepam Oil</a></li>
+          <li><a href="#" style="opacity: 0.85;">Gift sets</a></li>
+          <li><a href="#" style="opacity: 0.85;">Bundles</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 8px;">
+          <li><a href="#guide" style="opacity: 0.85;">Spiritual Guide</a></li>
+          <li><a href="#ingredients" style="opacity: 0.85;">Five Holy Oils</a></li>
+          <li><a href="#" style="opacity: 0.85;">Our Story</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Stay in touch</h4>
+        <p style="font-size: 0.94rem; opacity: 0.85;">Receive notes on rituals, new arrivals, and offerings.</p>
+        <div style="display: flex; gap: 8px; margin-top: 10px;">
+          <input type="email" placeholder="your@email.com" style="flex: 1; padding: 12px 14px; border-radius: 999px; border: 0; font: inherit; background: rgba(255,255,255,0.1); color: #fff;">
+          <button type="button" class="btn btn--primary" style="padding: 12px 20px;">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div class="site-footer__bottom">&copy; 2026 Oneness. Crafted with reverence.</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  // Reveal-on-scroll
+  const qsa = (s, c = document) => Array.from(c.querySelectorAll(s));
+  const els = qsa('[data-reveal]');
+  if ('IntersectionObserver' in window && els.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-revealed'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    els.forEach((el) => io.observe(el));
+  } else {
+    els.forEach((el) => el.classList.add('is-revealed'));
+  }
+
+  // Header shadow
+  const header = document.querySelector('.site-header');
+  if (header) {
+    window.addEventListener('scroll', () => header.classList.toggle('is-scrolled', window.scrollY > 8), { passive: true });
+  }
+
+  // Ingredient tabs
+  const tabs   = qsa('[data-ingredient-tab]');
+  const arts   = qsa('[data-ingredient-art]');
+  const panels = qsa('[data-ingredient-panel]');
+  let activeIdx = 0;
+
+  function activate(i) {
+    if (i === activeIdx) return;
+    tabs[activeIdx].setAttribute('aria-selected', 'false');
+    tabs[activeIdx].setAttribute('tabindex', '-1');
+    arts[activeIdx]   && arts[activeIdx].setAttribute('data-active', 'false');
+    panels[activeIdx] && (panels[activeIdx].setAttribute('data-active', 'false'), panels[activeIdx].setAttribute('hidden', ''));
+    activeIdx = i;
+    tabs[i].setAttribute('aria-selected', 'true');
+    tabs[i].setAttribute('tabindex', '0');
+    arts[i]   && arts[i].setAttribute('data-active', 'true');
+    panels[i] && (panels[i].removeAttribute('hidden'), panels[i].setAttribute('data-active', 'true'));
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => { activate(i); tab.focus(); });
+    tab.addEventListener('keydown', (e) => {
+      let next = null;
+      switch (e.key) {
+        case 'ArrowDown': case 'ArrowRight': next = (i + 1) % tabs.length; break;
+        case 'ArrowUp':   case 'ArrowLeft':  next = (i - 1 + tabs.length) % tabs.length; break;
+        case 'Home': next = 0; break;
+        case 'End':  next = tabs.length - 1; break;
+      }
+      if (next !== null) { e.preventDefault(); activate(next); tabs[next].focus(); }
+    });
+  });
+
+  // Auto-rotate ingredients
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sectionEl = document.getElementById('ingredients');
+  if (!reduceMotion && 'IntersectionObserver' in window && sectionEl) {
+    let timer = null;
+    let userInteracted = false;
+    const tick = () => activate((activeIdx + 1) % tabs.length);
+    const start = () => { if (!userInteracted && !timer) timer = setInterval(tick, 5000); };
+    const stop  = () => { if (timer) { clearInterval(timer); timer = null; } };
+    sectionEl.addEventListener('mouseenter', stop);
+    sectionEl.addEventListener('mouseleave', () => { if (!userInteracted) start(); });
+    tabs.forEach(t => t.addEventListener('click', () => { userInteracted = true; stop(); }));
+    const io2 = new IntersectionObserver((entries) => {
+      entries.forEach(e => e.isIntersecting ? start() : stop());
+    }, { threshold: 0.3 });
+    io2.observe(sectionEl);
+  }
+})();
+</script>
+</body>
+</html>

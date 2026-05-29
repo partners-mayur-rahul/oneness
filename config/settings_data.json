@@ -1,0 +1,24 @@
+{
+  "current": {
+    "color_primary": "#6B1B2C",
+    "color_accent": "#C9A24A",
+    "color_background": "#FBF6EC",
+    "color_surface": "#F4EBD7",
+    "color_text": "#1F1410",
+    "color_muted": "#6B5B4A",
+    "page_width": 1320,
+    "logo_width": 140
+  },
+  "presets": {
+    "Sacred & Premium": {
+      "color_primary": "#6B1B2C",
+      "color_accent": "#C9A24A",
+      "color_background": "#FBF6EC",
+      "color_surface": "#F4EBD7",
+      "color_text": "#1F1410",
+      "color_muted": "#6B5B4A",
+      "page_width": 1320,
+      "logo_width": 140
+    }
+  }
+}

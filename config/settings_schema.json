@@ -1,0 +1,100 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Oneness — Pancha Deepam",
+    "theme_version": "1.0.0",
+    "theme_author": "Custom build",
+    "theme_documentation_url": "https://shopify.dev/themes",
+    "theme_support_url": "https://help.shopify.com/"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo image"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "min": 60,
+        "max": 240,
+        "step": 10,
+        "unit": "px",
+        "label": "Logo width",
+        "default": 140
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  },
+  {
+    "name": "Colors — Sacred & Premium",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primary (Deep maroon)",
+        "default": "#6B1B2C"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Accent (Diya gold)",
+        "default": "#C9A24A"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Background (Ivory)",
+        "default": "#FBF6EC"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Surface (Warm cream)",
+        "default": "#F4EBD7"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text (Ink)",
+        "default": "#1F1410"
+      },
+      {
+        "type": "color",
+        "id": "color_muted",
+        "label": "Muted text",
+        "default": "#6B5B4A"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Font pairing is preloaded: Cormorant Garamond (display) + Inter (body)."
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "min": 1100,
+        "max": 1600,
+        "step": 20,
+        "unit": "px",
+        "label": "Max content width",
+        "default": 1320
+      }
+    ]
+  }
+]

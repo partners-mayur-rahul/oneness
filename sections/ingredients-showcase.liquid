@@ -1,0 +1,396 @@
+{%- comment -%}
+  Interactive Ingredients Showcase
+  - 5 holy oils, clickable tabs on the left
+  - Central rotating illustration (SVG art swaps with fade/scale)
+  - Sliding detail panel on the right (Sanskrit name, story, benefits)
+  - Full keyboard support: arrow keys + Home/End, ARIA tablist pattern
+  - Reduced motion friendly (transitions degrade gracefully)
+{%- endcomment -%}
+
+<section class="ingredients" id="ingredients" aria-labelledby="ingredients-heading-{{ section.id }}">
+  <div class="page-width">
+
+    <div class="ingredients__head" data-reveal>
+      <div class="eyebrow">{{ section.settings.eyebrow }}</div>
+      <h2 id="ingredients-heading-{{ section.id }}">{{ section.settings.heading }}</h2>
+      <div class="ornament" aria-hidden="true"><span>✦</span></div>
+      <p style="color: var(--color-muted); max-width: 620px; margin: 0 auto;">{{ section.settings.intro }}</p>
+    </div>
+
+    <div class="ingredients__layout">
+
+      {%- comment -%} ---------- Tabs ---------- {%- endcomment -%}
+      <div class="ingredients__tabs"
+           role="tablist"
+           aria-orientation="vertical"
+           aria-label="Five holy oils">
+        {%- for block in section.blocks -%}
+          {%- assign idx = forloop.index -%}
+          <button class="ingredient-tab"
+                  role="tab"
+                  type="button"
+                  id="tab-{{ section.id }}-{{ idx }}"
+                  aria-controls="panel-{{ section.id }}-{{ idx }}"
+                  aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                  tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+                  data-ingredient-tab="{{ idx }}"
+                  {{ block.shopify_attributes }}>
+            <span class="ingredient-tab__num">0{{ idx }}</span>
+            <span class="ingredient-tab__label">{{ block.settings.name }}</span>
+          </button>
+        {%- endfor -%}
+      </div>
+
+      {%- comment -%} ---------- Central visual ---------- {%- endcomment -%}
+      <div class="ingredients__visual" aria-hidden="true">
+        {%- for block in section.blocks -%}
+          {%- assign idx = forloop.index -%}
+          <div class="ingredient-art"
+               data-ingredient-art="{{ idx }}"
+               data-active="{% if forloop.first %}true{% else %}false{% endif %}">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400,600,800', class: 'ingredient-art__img' }}
+            {%- else -%}
+              {%- assign ing_asset = '' -%}
+              {%- case block.settings.art_key -%}
+                {%- when 'ghee'     -%}{%- assign ing_asset = 'ingredient-ghee.png'     -%}
+                {%- when 'coconut'  -%}{%- assign ing_asset = 'ingredient-coconut.png'  -%}
+                {%- when 'castor'   -%}{%- assign ing_asset = 'ingredient-castor.png'   -%}
+                {%- when 'gingelly' -%}{%- assign ing_asset = 'ingredient-gingelly.png' -%}
+                {%- when 'mahua'    -%}{%- assign ing_asset = 'ingredient-mahua.png'    -%}
+              {%- endcase -%}
+              {%- if ing_asset != '' -%}
+                <img src="{{ ing_asset | asset_url }}"
+                     alt="{{ block.settings.name | escape }}"
+                     width="1200" height="1200"
+                     loading="lazy"
+                     class="ingredient-art__img">
+              {%- else -%}
+              {%- case block.settings.art_key -%}
+                {%- when 'ghee' -%}
+                  <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <radialGradient id="gheeG-{{ section.id }}-{{ idx }}" cx="50%" cy="40%" r="60%">
+                        <stop offset="0%" stop-color="#FFE9A3"/>
+                        <stop offset="60%" stop-color="#E6B85C"/>
+                        <stop offset="100%" stop-color="#A87527"/>
+                      </radialGradient>
+                    </defs>
+                    <ellipse cx="100" cy="170" rx="60" ry="6" fill="#1F1410" opacity="0.12"/>
+                    <path d="M55 90 Q60 70 100 70 Q140 70 145 90 L140 160 Q138 170 130 172 L70 172 Q62 170 60 160 Z" fill="#FFFFFF" stroke="#C9A24A" stroke-width="2"/>
+                    <ellipse cx="100" cy="90" rx="45" ry="10" fill="url(#gheeG-{{ section.id }}-{{ idx }})"/>
+                    <path d="M88 95 Q100 88 112 95" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.6"/>
+                    <circle cx="100" cy="40" r="14" fill="#C9A24A" opacity="0.4"/>
+                    <circle cx="100" cy="40" r="8" fill="#FFE9A3"/>
+                  </svg>
+                {%- when 'coconut' -%}
+                  <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <radialGradient id="coco-{{ section.id }}-{{ idx }}" cx="35%" cy="35%" r="70%">
+                        <stop offset="0%" stop-color="#FFFFFF"/>
+                        <stop offset="100%" stop-color="#E8DDB8"/>
+                      </radialGradient>
+                    </defs>
+                    <ellipse cx="100" cy="180" rx="55" ry="5" fill="#1F1410" opacity="0.12"/>
+                    <circle cx="100" cy="100" r="68" fill="#6B4423"/>
+                    <circle cx="100" cy="100" r="58" fill="url(#coco-{{ section.id }}-{{ idx }})"/>
+                    <circle cx="78" cy="80" r="6" fill="#6B4423"/>
+                    <circle cx="105" cy="74" r="5" fill="#6B4423"/>
+                    <circle cx="92" cy="95" r="4" fill="#6B4423"/>
+                    <path d="M60 60 Q40 30 70 25" fill="none" stroke="#7CA45A" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M140 60 Q160 30 130 25" fill="none" stroke="#7CA45A" stroke-width="4" stroke-linecap="round"/>
+                  </svg>
+                {%- when 'castor' -%}
+                  <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="100" cy="180" rx="55" ry="5" fill="#1F1410" opacity="0.12"/>
+                    <path d="M100 30 L120 70 L160 70 L130 95 L140 140 L100 115 L60 140 L70 95 L40 70 L80 70 Z"
+                          fill="#7CA45A" opacity="0.25"/>
+                    <ellipse cx="80" cy="110" rx="14" ry="22" fill="#8B6B4A" transform="rotate(-15 80 110)"/>
+                    <ellipse cx="80" cy="110" rx="10" ry="16" fill="#D4B896" transform="rotate(-15 80 110)"/>
+                    <ellipse cx="80" cy="108" rx="3" ry="6" fill="#5A3D26" transform="rotate(-15 80 108)"/>
+                    <ellipse cx="115" cy="120" rx="14" ry="22" fill="#8B6B4A" transform="rotate(20 115 120)"/>
+                    <ellipse cx="115" cy="120" rx="10" ry="16" fill="#D4B896" transform="rotate(20 115 120)"/>
+                    <ellipse cx="115" cy="118" rx="3" ry="6" fill="#5A3D26" transform="rotate(20 115 118)"/>
+                    <ellipse cx="100" cy="85" rx="14" ry="22" fill="#8B6B4A"/>
+                    <ellipse cx="100" cy="85" rx="10" ry="16" fill="#D4B896"/>
+                    <ellipse cx="100" cy="83" rx="3" ry="6" fill="#5A3D26"/>
+                  </svg>
+                {%- when 'gingelly' -%}
+                  <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="100" cy="180" rx="55" ry="5" fill="#1F1410" opacity="0.12"/>
+                    <path d="M100 30 Q90 60 100 90 Q110 60 100 30 Z" fill="#7CA45A"/>
+                    <path d="M100 70 Q70 80 60 110 Q90 100 100 70 Z" fill="#8FB46C"/>
+                    <path d="M100 70 Q130 80 140 110 Q110 100 100 70 Z" fill="#8FB46C"/>
+                    {%- for j in (1..14) -%}
+                      <ellipse cx="{{ j | times: 13 | plus: 30 }}" cy="{{ j | modulo: 3 | times: 8 | plus: 130 }}" rx="4" ry="6" fill="#E6D4A0" stroke="#A87527" stroke-width="0.6"/>
+                    {%- endfor -%}
+                    {%- for j in (1..12) -%}
+                      <ellipse cx="{{ j | times: 14 | plus: 25 }}" cy="{{ j | modulo: 2 | times: 9 | plus: 155 }}" rx="3.5" ry="5.5" fill="#D4B57A" stroke="#A87527" stroke-width="0.6"/>
+                    {%- endfor -%}
+                  </svg>
+                {%- when 'mahua' -%}
+                  <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="100" cy="180" rx="55" ry="5" fill="#1F1410" opacity="0.12"/>
+                    <path d="M100 100 L100 175" stroke="#6B4423" stroke-width="4"/>
+                    {%- for k in (0..5) -%}
+                      {%- assign angle = k | times: 60 -%}
+                      <g transform="rotate({{ angle }} 100 100)">
+                        <ellipse cx="100" cy="65" rx="14" ry="28" fill="#FBE8C8" stroke="#C9A24A" stroke-width="1.2"/>
+                        <ellipse cx="100" cy="55" rx="6" ry="14" fill="#FFFAEB"/>
+                      </g>
+                    {%- endfor -%}
+                    <circle cx="100" cy="100" r="14" fill="#C9A24A"/>
+                    <circle cx="100" cy="100" r="8" fill="#FFE9A3"/>
+                  </svg>
+                {%- else -%}
+                  <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="100" r="60" fill="#C9A24A" opacity="0.6"/>
+                  </svg>
+              {%- endcase -%}
+              {%- endif -%}
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+
+      {%- comment -%} ---------- Detail panels ---------- {%- endcomment -%}
+      <div class="ingredients__detail">
+        {%- for block in section.blocks -%}
+          {%- assign idx = forloop.index -%}
+          <div class="ingredient-panel"
+               id="panel-{{ section.id }}-{{ idx }}"
+               role="tabpanel"
+               aria-labelledby="tab-{{ section.id }}-{{ idx }}"
+               data-ingredient-panel="{{ idx }}"
+               data-active="{% if forloop.first %}true{% else %}false{% endif %}"
+               {% unless forloop.first %}hidden{% endunless %}>
+            <div class="ingredient-panel__sanskrit">{{ block.settings.sanskrit }}</div>
+            <h3>{{ block.settings.name }}</h3>
+            <p style="color: var(--color-muted);">{{ block.settings.description }}</p>
+
+            <div class="ingredient-panel__benefits">
+              {%- if block.settings.benefit_spiritual != blank -%}
+                <div class="ingredient-panel__benefit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2l1.5 4.5h4.5l-3.6 3 1.4 5-3.8-2.8L8.2 14.5l1.4-5L6 6.5h4.5z"/>
+                  </svg>
+                  <div>
+                    <div class="ingredient-panel__benefit-label">Spiritual</div>
+                    <div>{{ block.settings.benefit_spiritual }}</div>
+                  </div>
+                </div>
+              {%- endif -%}
+              {%- if block.settings.benefit_health != blank -%}
+                <div class="ingredient-panel__benefit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                  </svg>
+                  <div>
+                    <div class="ingredient-panel__benefit-label">Health</div>
+                    <div>{{ block.settings.benefit_health }}</div>
+                  </div>
+                </div>
+              {%- endif -%}
+              {%- if block.settings.benefit_burn != blank -%}
+                <div class="ingredient-panel__benefit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2s4 4 4 8a4 4 0 11-8 0c0-2 2-4 2-4s-1 4 2 4 0-8 0-8z"/>
+                  </svg>
+                  <div>
+                    <div class="ingredient-panel__benefit-label">In the flame</div>
+                    <div>{{ block.settings.benefit_burn }}</div>
+                  </div>
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const root = document.getElementById('Section-ingredients-{{ section.id }}') || document.currentScript.previousElementSibling;
+    const sectionEl = document.querySelector('[aria-labelledby="ingredients-heading-{{ section.id }}"]');
+    if (!sectionEl) return;
+
+    const tabs   = Array.from(sectionEl.querySelectorAll('[data-ingredient-tab]'));
+    const arts   = Array.from(sectionEl.querySelectorAll('[data-ingredient-art]'));
+    const panels = Array.from(sectionEl.querySelectorAll('[data-ingredient-panel]'));
+    let activeIdx = 0;
+
+    function activate(i) {
+      if (i === activeIdx) return;
+      tabs[activeIdx].setAttribute('aria-selected', 'false');
+      tabs[activeIdx].setAttribute('tabindex', '-1');
+      arts[activeIdx]   && arts[activeIdx].setAttribute('data-active', 'false');
+      panels[activeIdx] && (panels[activeIdx].setAttribute('data-active', 'false'), panels[activeIdx].setAttribute('hidden', ''));
+
+      activeIdx = i;
+
+      tabs[i].setAttribute('aria-selected', 'true');
+      tabs[i].setAttribute('tabindex', '0');
+      arts[i]   && arts[i].setAttribute('data-active', 'true');
+      panels[i] && (panels[i].removeAttribute('hidden'), panels[i].setAttribute('data-active', 'true'));
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => { activate(i); tab.focus(); });
+
+      tab.addEventListener('keydown', (e) => {
+        let next = null;
+        switch (e.key) {
+          case 'ArrowDown':
+          case 'ArrowRight':
+            next = (i + 1) % tabs.length; break;
+          case 'ArrowUp':
+          case 'ArrowLeft':
+            next = (i - 1 + tabs.length) % tabs.length; break;
+          case 'Home': next = 0; break;
+          case 'End':  next = tabs.length - 1; break;
+        }
+        if (next !== null) {
+          e.preventDefault();
+          activate(next);
+          tabs[next].focus();
+        }
+      });
+    });
+
+    // Auto-rotate when section is in view (pauses on hover / interaction / reduced-motion)
+    {%- if section.settings.autoplay -%}
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      let timer = null;
+      let userInteracted = false;
+      const tick = () => activate((activeIdx + 1) % tabs.length);
+      const start = () => { if (!userInteracted && !timer) timer = setInterval(tick, {{ section.settings.autoplay_seconds | times: 1000 | default: 5000 }}); };
+      const stop  = () => { if (timer) { clearInterval(timer); timer = null; } };
+
+      sectionEl.addEventListener('mouseenter', stop);
+      sectionEl.addEventListener('mouseleave', () => { if (!userInteracted) start(); });
+      tabs.forEach(t => t.addEventListener('click', () => { userInteracted = true; stop(); }));
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => e.isIntersecting ? start() : stop());
+      }, { threshold: 0.3 });
+      io.observe(sectionEl);
+    }
+    {%- endif -%}
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Ingredients Showcase",
+  "tag": "section",
+  "class": "section-ingredients",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Pancha Deepam" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The five oils, one sacred flame" },
+    { "type": "textarea", "id": "intro", "label": "Intro",
+      "default": "Each oil is chosen by tradition for what it offers the flame, the deity, and the home. Click through to meet them." },
+    { "type": "checkbox", "id": "autoplay", "label": "Auto-rotate when in view", "default": true },
+    { "type": "range", "id": "autoplay_seconds", "min": 3, "max": 10, "step": 1, "unit": "s", "label": "Rotation interval", "default": 5 }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "limit": 8,
+      "settings": [
+        { "type": "text", "id": "name", "label": "English name" },
+        { "type": "text", "id": "sanskrit", "label": "Sanskrit / traditional name" },
+        {
+          "type": "select",
+          "id": "art_key",
+          "label": "Placeholder SVG",
+          "default": "ghee",
+          "options": [
+            { "value": "ghee",     "label": "Ghee pot" },
+            { "value": "coconut",  "label": "Coconut" },
+            { "value": "castor",   "label": "Castor seeds" },
+            { "value": "gingelly", "label": "Sesame plant" },
+            { "value": "mahua",    "label": "Mahua flower" }
+          ]
+        },
+        { "type": "image_picker", "id": "image", "label": "Custom image (overrides SVG)" },
+        { "type": "textarea", "id": "description", "label": "Short description" },
+        { "type": "text", "id": "benefit_spiritual", "label": "Spiritual benefit" },
+        { "type": "text", "id": "benefit_health", "label": "Health / home benefit" },
+        { "type": "text", "id": "benefit_burn", "label": "What it brings to the flame" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ingredients Showcase",
+      "blocks": [
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "Cow's Ghee",
+            "sanskrit": "Gow Gritha",
+            "art_key": "ghee",
+            "description": "Clarified butter from indigenous cows — the most auspicious offering in any Vedic ritual.",
+            "benefit_spiritual": "Invokes prosperity, draws divine presence (Saraswati & Lakshmi).",
+            "benefit_health": "Purifies the air with ionized vapors; said to neutralize negative energies.",
+            "benefit_burn": "A still, golden flame that lasts the longest of all five."
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "Coconut Oil",
+            "sanskrit": "Naariyel Taila",
+            "art_key": "coconut",
+            "description": "Pressed from the kalpavriksha — the wish-fulfilling tree of coastal India.",
+            "benefit_spiritual": "Removes obstacles; offered to Ganesha and at every new beginning.",
+            "benefit_health": "Antimicrobial; the lightest fragrance, cool to inhale.",
+            "benefit_burn": "Bright white flame, gentle and steady."
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "Castor Oil",
+            "sanskrit": "Eranda Taila",
+            "art_key": "castor",
+            "description": "Heavy, viscous, ancient — the foundational oil of South Indian temple lamps.",
+            "benefit_spiritual": "Pleases Saturn (Shani); brings stability and protection.",
+            "benefit_health": "Burns without smoke; said to ward off insects and impurities.",
+            "benefit_burn": "Deep amber flame that does not flicker."
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "Gingelly (Sesame) Oil",
+            "sanskrit": "Tila Taila",
+            "art_key": "gingelly",
+            "description": "The oil of Lord Hanuman and the oil of ancestral offerings.",
+            "benefit_spiritual": "Wards off the malefic; lit on Saturdays for protection.",
+            "benefit_health": "Anti-inflammatory vapors; warming aroma.",
+            "benefit_burn": "Strong, courageous flame — stands up to drafts."
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "Mahua Oil",
+            "sanskrit": "Madhuka Taila",
+            "art_key": "mahua",
+            "description": "Pressed from the sacred forest flowers of Madhya Bharat — rare, prized, and grounding.",
+            "benefit_spiritual": "Sacred to tribal and Tantric traditions; opens the root chakra.",
+            "benefit_health": "Lightly sweet smoke; calms the nervous system.",
+            "benefit_burn": "A soft, honey-colored glow."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

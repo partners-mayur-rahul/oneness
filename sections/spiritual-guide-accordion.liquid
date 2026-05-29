@@ -1,0 +1,169 @@
+{%- comment -%}
+  Spiritual Guide Accordion
+  - Uses native <details>/<summary> for built-in accessibility + no-JS fallback
+  - Editor can add unlimited Q/A blocks
+  - First two blocks (directions, wicks) get a richer card-grid layout option
+{%- endcomment -%}
+
+<section class="guide" id="guide" aria-labelledby="guide-heading-{{ section.id }}">
+  <div class="page-width guide__inner">
+    <div class="guide__head" data-reveal>
+      <div class="eyebrow">{{ section.settings.eyebrow }}</div>
+      <h2 id="guide-heading-{{ section.id }}">{{ section.settings.heading }}</h2>
+      <div class="ornament" aria-hidden="true"><span>✦</span></div>
+      <p style="color: var(--color-muted);">{{ section.settings.intro }}</p>
+    </div>
+
+    <div class="guide__image" data-reveal>
+      <img src="{{ 'spiritual-guide.png' | asset_url }}"
+           alt="Pooja thali with diya, wicks and direction guide"
+           width="1600" height="900"
+           loading="lazy">
+    </div>
+
+    <div class="guide__list">
+      {%- for block in section.blocks -%}
+        <details class="guide-item" {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}>
+          <summary>
+            <span>{{ block.settings.question }}</span>
+            <span class="guide-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+            </span>
+          </summary>
+          <div class="guide-item__body">
+            {{ block.settings.answer }}
+
+            {%- if block.settings.show_grid -%}
+              <div class="guide-grid">
+                {%- if block.settings.card_1_title != blank -%}
+                  <div class="guide-card">
+                    <div class="guide-card__title">{{ block.settings.card_1_title }}</div>
+                    <div style="font-size: 0.9rem;">{{ block.settings.card_1_body }}</div>
+                  </div>
+                {%- endif -%}
+                {%- if block.settings.card_2_title != blank -%}
+                  <div class="guide-card">
+                    <div class="guide-card__title">{{ block.settings.card_2_title }}</div>
+                    <div style="font-size: 0.9rem;">{{ block.settings.card_2_body }}</div>
+                  </div>
+                {%- endif -%}
+                {%- if block.settings.card_3_title != blank -%}
+                  <div class="guide-card">
+                    <div class="guide-card__title">{{ block.settings.card_3_title }}</div>
+                    <div style="font-size: 0.9rem;">{{ block.settings.card_3_body }}</div>
+                  </div>
+                {%- endif -%}
+                {%- if block.settings.card_4_title != blank -%}
+                  <div class="guide-card">
+                    <div class="guide-card__title">{{ block.settings.card_4_title }}</div>
+                    <div style="font-size: 0.9rem;">{{ block.settings.card_4_body }}</div>
+                  </div>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Spiritual Guide Accordion",
+  "tag": "section",
+  "class": "section-guide",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "A short ritual guide" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Light it the right way" },
+    { "type": "textarea", "id": "intro", "label": "Intro",
+      "default": "Small acts, done in the right direction, with the right wick, become a daily practice. Here's what the elders pass down." }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Accordion item",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question / heading" },
+        { "type": "richtext", "id": "answer", "label": "Answer" },
+        { "type": "checkbox", "id": "show_grid", "label": "Show 4-card grid below answer", "default": false },
+        { "type": "header", "content": "Card 1" },
+        { "type": "text", "id": "card_1_title", "label": "Title" },
+        { "type": "text", "id": "card_1_body", "label": "Body" },
+        { "type": "header", "content": "Card 2" },
+        { "type": "text", "id": "card_2_title", "label": "Title" },
+        { "type": "text", "id": "card_2_body", "label": "Body" },
+        { "type": "header", "content": "Card 3" },
+        { "type": "text", "id": "card_3_title", "label": "Title" },
+        { "type": "text", "id": "card_3_body", "label": "Body" },
+        { "type": "header", "content": "Card 4" },
+        { "type": "text", "id": "card_4_title", "label": "Title" },
+        { "type": "text", "id": "card_4_body", "label": "Body" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Spiritual Guide Accordion",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "question": "Why do we light a diya at all?",
+            "answer": "<p>The flame is a teacher. It rises always upward, regardless of how the wick is held — as our spirit must. The light dispels <strong>tamas</strong> (dullness) and invites <strong>sattva</strong> (clarity). In every Indian home, the first light of dawn and the last light of dusk are an act of remembrance: that we, too, are luminous.</p>"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "question": "Which direction should the diya face?",
+            "answer": "<p>The direction of the flame determines what it draws in. East and North are the most auspicious for daily worship. South is reserved for ancestral rites only.</p>",
+            "show_grid": true,
+            "card_1_title": "East",
+            "card_1_body": "Health, success, new beginnings. The default for morning pooja.",
+            "card_2_title": "North",
+            "card_2_body": "Wealth, abundance, Kubera's direction. Light here for Lakshmi.",
+            "card_3_title": "West",
+            "card_3_body": "Fame, recognition, ridding of debts. Light here in the evening.",
+            "card_4_title": "South",
+            "card_4_body": "Only for ancestral (pitru) offerings — never daily worship."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "question": "Which wick should I use?",
+            "answer": "<p>The wick is the conduit. Different fibers carry different intentions — and burn for different durations. The traditional wicks are made fresh, by hand, the morning of the pooja.</p>",
+            "show_grid": true,
+            "card_1_title": "Cotton",
+            "card_1_body": "Daily lamp. White, steady, no scent — the everyday wick.",
+            "card_2_title": "Banana stem",
+            "card_2_body": "For Goddess worship and major poojas. Removes obstacles.",
+            "card_3_title": "Lotus stem",
+            "card_3_body": "Rare and powerful — for moksha-focused rituals.",
+            "card_4_title": "Red silk",
+            "card_4_body": "Lit on Tuesdays for protection and courage."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "question": "How long should I let the lamp burn?",
+            "answer": "<p>Let the diya burn until the oil is exhausted on its own — never blow it out. If you must extinguish it, fan it with your hand or a cloth. Cutting the flame short is considered inauspicious, like cutting a conversation with the divine mid-sentence.</p>"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "question": "Can I use this oil with all the holy oils mixed?",
+            "answer": "<p>Yes — that is the entire point of Pancha Deepam. Traditionally a devotee would mix small amounts of the five oils themselves. We've done the proportions for you, balanced to the ratios prescribed in <em>Padma Purana</em>. Pour, light, pray.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

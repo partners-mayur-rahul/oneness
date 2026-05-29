@@ -1,0 +1,422 @@
+{%- comment -%}
+  Main product page
+  - Sticky gallery (desktop)
+  - Volume size selector — variants by option "Size" (200ml / 500ml / 1 Litre / 5 Litre)
+  - One-time vs Pre-book purchase option (adds line-item property + tag, no app needed)
+  - Live price/availability via variant change
+  - Sticky mobile add-to-cart
+{%- endcomment -%}
+
+{%- comment -%}
+  `product` is the global object on /products/ URLs. On other templates,
+  this section can be referenced and will simply render nothing.
+{%- endcomment -%}
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+
+<section class="product" id="MainProduct-{{ section.id }}"
+         data-product-id="{{ product.id }}"
+         data-section-id="{{ section.id }}">
+  <div class="page-width product__layout">
+
+    {%- comment -%} ============ GALLERY ============ {%- endcomment -%}
+    <div class="product__gallery">
+      <div class="product__media-main" id="ProductMediaMain-{{ section.id }}">
+        {%- if product.featured_media -%}
+          {{ product.featured_media | image_url: width: 1200 | image_tag:
+              loading: 'eager',
+              widths: '400,600,800,1000,1200',
+              sizes: '(min-width: 900px) 50vw, 100vw',
+              alt: product.featured_media.alt | default: product.title
+          }}
+        {%- else -%}
+          <img src="{{ 'product-bottle.png' | asset_url }}"
+               alt="Oneness Pancha Deepam Prayer Oil bottle"
+               width="2000" height="2000"
+               loading="eager"
+               class="product__media-fallback">
+        {%- endif -%}
+        {%- if false -%}
+          <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="width:65%;height:auto;">
+            <defs>
+              <linearGradient id="oilGrad-{{ section.id }}" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#FFE9A3"/>
+                <stop offset="100%" stop-color="#C9A24A"/>
+              </linearGradient>
+            </defs>
+            <rect x="170" y="40" width="60" height="40" rx="4" fill="#1F1410"/>
+            <path d="M150 90 L150 110 Q150 130 175 140 L175 350 Q175 370 200 370 Q225 370 225 350 L225 140 Q250 130 250 110 L250 90 Z"
+                  fill="url(#oilGrad-{{ section.id }})" stroke="#6B1B2C" stroke-width="2"/>
+            <rect x="180" y="200" width="40" height="80" fill="#FBF6EC" opacity="0.5" rx="2"/>
+            <text x="200" y="245" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="13" fill="#6B1B2C" letter-spacing="2">ONENESS</text>
+            <text x="200" y="262" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#6B1B2C" letter-spacing="3">PANCHA DEEPAM</text>
+          </svg>
+        {%- endif -%}
+      </div>
+
+      {%- if product.media.size > 1 -%}
+        <div class="product__media-thumbs" role="list">
+          {%- for media in product.media -%}
+            <button class="product__media-thumb"
+                    type="button"
+                    aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+                    data-media-id="{{ media.id }}"
+                    data-media-src="{{ media | image_url: width: 1200 }}">
+              {{ media | image_url: width: 200 | image_tag: loading: 'lazy', widths: '100,200', alt: media.alt | default: product.title }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} ============ DETAILS ============ {%- endcomment -%}
+    <div class="product__details">
+      {%- if product.vendor != blank -%}
+        <div class="product__vendor">{{ product.vendor }}</div>
+      {%- else -%}
+        <div class="product__vendor">{{ section.settings.eyebrow }}</div>
+      {%- endif -%}
+
+      <h1 class="product__title">{{ product.title | default: 'Oneness Pancha Deepam Prayer Oil' }}</h1>
+
+      {%- if section.settings.show_prebook_banner -%}
+        <div class="product__prebook-banner" style="display:inline-flex;align-items:center;gap:8px;background:rgba(201,162,74,0.15);color:var(--color-primary);border:1px solid rgba(201,162,74,0.4);border-radius:999px;padding:6px 14px;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;margin-bottom:14px;">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          {{ section.settings.prebook_banner_text }}
+        </div>
+      {%- endif -%}
+
+      <div class="product__price" data-price-block>
+        <span class="product__price-current" data-price>
+          {{ current_variant.price | money }}
+        </span>
+        {%- if current_variant.compare_at_price > current_variant.price -%}
+          <span class="product__price-compare" data-compare-price>
+            {{ current_variant.compare_at_price | money }}
+          </span>
+          <span class="product__badge">Save {{ current_variant.compare_at_price | minus: current_variant.price | times: 100.0 | divided_by: current_variant.compare_at_price | round }}%</span>
+        {%- endif -%}
+      </div>
+
+      {%- if product.description != blank -%}
+        <div class="product__short">{{ product.description | strip_html | truncatewords: 32 }}</div>
+      {%- else -%}
+        <div class="product__short">{{ section.settings.short_desc }}</div>
+      {%- endif -%}
+
+      {%- comment -%} ---------- Form ---------- {%- endcomment -%}
+      {%- form 'product', product, novalidate: 'novalidate' -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id-input>
+
+        {%- comment -%} Volume / Size selector — works with any product whose first option is "Size" {%- endcomment -%}
+        {%- assign size_option = product.options_with_values | first -%}
+        {%- if size_option -%}
+          <label class="product__variant-label">
+            {{ size_option.name | default: 'Volume' }}
+            <strong data-selected-size>{{ current_variant.title }}</strong>
+          </label>
+          <div class="product__sizes" role="radiogroup" aria-label="{{ size_option.name | default: 'Volume' }}">
+            {%- for value in size_option.values -%}
+              {%- assign matched_variant = nil -%}
+              {%- for v in product.variants -%}
+                {%- if v.options[0] == value -%}
+                  {%- assign matched_variant = v -%}
+                  {%- break -%}
+                {%- endif -%}
+              {%- endfor -%}
+              <label class="product__size">
+                <input type="radio"
+                       name="options[{{ size_option.name | escape }}]"
+                       value="{{ value | escape }}"
+                       data-variant-option
+                       {% if value == current_variant.options[0] %}checked{% endif %}
+                       {% if matched_variant and matched_variant.available == false %}disabled{% endif %}>
+                <div class="product__size-value">{{ value }}</div>
+                {%- if matched_variant -%}
+                  <div class="product__size-price">{{ matched_variant.price | money }}</div>
+                {%- endif -%}
+              </label>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- comment -%} ---------- Purchase option: Pre-book only until June 10 2026 ---------- {%- endcomment -%}
+        <input type="hidden" name="properties[Purchase option]" value="Pre-book">
+        {%- if section.settings.show_prebook -%}
+          {%- comment -%} Future: show multiple purchase options when ready {%- endcomment -%}
+        {%- endif -%}
+        <div class="purchase-option--prebook-only" style="padding:16px 18px;margin-bottom:22px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span style="font-weight:600;color:var(--color-primary);">Pre-book now
+              <span class="purchase-option__tag">Early access</span>
+            </span>
+          </div>
+          <span style="font-size:0.9rem;color:var(--color-muted);line-height:1.5;">Orders will start shipping from 10th June 2026. Reserve yours from the first hand-blended batch — priority dispatch.</span>
+        </div>
+
+        {%- comment -%} ---------- Qty + ATC ---------- {%- endcomment -%}
+        <div class="product__qty-cart">
+          <div class="qty" data-qty>
+            <button type="button" aria-label="Decrease quantity" data-qty-minus>−</button>
+            <input type="number" name="quantity" value="1" min="1" aria-label="Quantity" data-qty-input>
+            <button type="button" aria-label="Increase quantity" data-qty-plus>+</button>
+          </div>
+          <button type="submit" name="add"
+                  class="btn btn--primary product__atc"
+                  data-atc
+                  {% unless current_variant.available %}disabled{% endunless %}>
+            <span data-atc-text>
+              {%- if current_variant.available -%}
+                Pre-book Now
+              {%- else -%}
+                {{ 'products.product.sold_out' | t }}
+              {%- endif -%}
+            </span>
+          </button>
+        </div>
+      {%- endform -%}
+
+      {%- comment -%} ---------- Trust badges ---------- {%- endcomment -%}
+      <div class="product__trust">
+        <div class="product__trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+          <span>100% soot-free, no kerosene</span>
+        </div>
+        <div class="product__trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18v10H3z"/><path d="M3 11h18"/></svg>
+          <span>Free shipping on 1L+</span>
+        </div>
+        <div class="product__trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.38 8.38 0 01-8.5 8.5A8.5 8.5 0 014 11.5 8.38 8.38 0 0112.5 3a8.5 8.5 0 018.5 8.5z"/></svg>
+          <span>Cold-pressed, small batch</span>
+        </div>
+        <div class="product__trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2L4 7v6c0 5 8 9 8 9s8-4 8-9V7l-8-5z"/></svg>
+          <span>30-day satisfaction</span>
+        </div>
+      </div>
+
+      {%- if product.description != blank -%}
+        <div class="product__description">
+          <h3>{{ 'products.product.description' | t }}</h3>
+          <div class="rte">{{ product.description }}</div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- comment -%} Sticky mobile ATC {%- endcomment -%}
+  <div class="product__sticky-atc" aria-hidden="false">
+    <div style="font-size: 0.9rem;">
+      <strong data-sticky-price>{{ current_variant.price | money }}</strong>
+      <span style="color: var(--color-muted); margin-left: 6px;" data-sticky-size>{{ current_variant.title }}</span>
+    </div>
+    <button class="btn btn--primary" type="button" data-sticky-atc>Pre-book Now</button>
+  </div>
+</section>
+
+<script type="application/json" data-product-json="{{ section.id }}">
+  {
+    "variants": [
+      {%- for v in product.variants -%}
+        {
+          "id": {{ v.id }},
+          "title": {{ v.title | json }},
+          "option1": {{ v.option1 | json }},
+          "option2": {{ v.option2 | json }},
+          "option3": {{ v.option3 | json }},
+          "price": {{ v.price }},
+          "compare_at_price": {{ v.compare_at_price | default: 0 }},
+          "available": {{ v.available }},
+          "featured_media_id": {{ v.featured_media.id | default: 'null' }}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+</script>
+
+<script>
+  (function () {
+    const sectionId = '{{ section.id }}';
+    const root = document.getElementById('MainProduct-' + sectionId);
+    if (!root) return;
+
+    const dataEl = document.querySelector('script[data-product-json="' + sectionId + '"]');
+    if (!dataEl) return;
+    const productData = JSON.parse(dataEl.textContent);
+    const variants = productData.variants || [];
+    if (variants.length === 0) return;
+
+    const variantInput  = root.querySelector('[data-variant-id-input]');
+    const sizeInputs    = root.querySelectorAll('[data-variant-option]');
+    const priceEl       = root.querySelector('[data-price]');
+    const compareEl     = root.querySelector('[data-compare-price]');
+    const selectedSize  = root.querySelector('[data-selected-size]');
+    const atcBtn        = root.querySelector('[data-atc]');
+    const atcText       = root.querySelector('[data-atc-text]');
+    const stickyPrice   = root.querySelector('[data-sticky-price]');
+    const stickySize    = root.querySelector('[data-sticky-size]');
+    const stickyBtn     = root.querySelector('[data-sticky-atc]');
+    const qtyInput      = root.querySelector('[data-qty-input]');
+    const qtyMinus      = root.querySelector('[data-qty-minus]');
+    const qtyPlus       = root.querySelector('[data-qty-plus]');
+    const mediaThumbs   = root.querySelectorAll('[data-media-id]');
+    const mainMedia     = root.querySelector('#ProductMediaMain-' + sectionId + ' img');
+
+    const money = (cents) => {
+      // Shopify will render server-side initially; this is just for variant swaps.
+      const v = (cents / 100).toFixed(2);
+      return '{{ shop.currency }} ' + v;
+    };
+
+    function findVariant() {
+      const selected = Array.from(sizeInputs).find(i => i.checked);
+      if (!selected) return variants[0];
+      return variants.find(v => v.option1 === selected.value) || variants[0];
+    }
+
+    function updateUI() {
+      const v = findVariant();
+      if (!v) return;
+      if (variantInput) variantInput.value = v.id;
+      if (priceEl)      priceEl.textContent = money(v.price);
+      if (stickyPrice)  stickyPrice.textContent = money(v.price);
+      if (selectedSize) selectedSize.textContent = v.option1 || v.title;
+      if (stickySize)   stickySize.textContent = v.option1 || v.title;
+
+      if (compareEl) {
+        if (v.compare_at_price && v.compare_at_price > v.price) {
+          compareEl.textContent = money(v.compare_at_price);
+          compareEl.hidden = false;
+        } else {
+          compareEl.hidden = true;
+        }
+      }
+
+      const available = v.available;
+      [atcBtn, stickyBtn].forEach(btn => {
+        if (!btn) return;
+        btn.disabled = !available;
+        btn.classList.toggle('is-disabled', !available);
+      });
+      if (atcText) atcText.textContent = available ? 'Pre-book Now' : '{{ 'products.product.sold_out' | t }}';
+
+      // Update URL with variant param without reload (so refresh preserves)
+      try {
+        const url = new URL(window.location);
+        url.searchParams.set('variant', v.id);
+        window.history.replaceState({}, '', url);
+      } catch (_) { /* no-op */ }
+    }
+
+    sizeInputs.forEach(input => input.addEventListener('change', updateUI));
+
+    // Quantity controls
+    if (qtyMinus) qtyMinus.addEventListener('click', () => {
+      qtyInput.value = Math.max(1, parseInt(qtyInput.value || 1, 10) - 1);
+    });
+    if (qtyPlus) qtyPlus.addEventListener('click', () => {
+      qtyInput.value = parseInt(qtyInput.value || 1, 10) + 1;
+    });
+
+    // Sticky ATC mirrors the real submit
+    if (stickyBtn && atcBtn) {
+      stickyBtn.addEventListener('click', () => atcBtn.click());
+    }
+
+    // Gallery thumbnails
+    mediaThumbs.forEach(thumb => {
+      thumb.addEventListener('click', () => {
+        const src = thumb.getAttribute('data-media-src');
+        if (mainMedia && src) {
+          mainMedia.src = src;
+          mainMedia.srcset = '';
+        }
+        mediaThumbs.forEach(t => t.setAttribute('aria-current', 'false'));
+        thumb.setAttribute('aria-current', 'true');
+      });
+    });
+
+    // Initial paint (in case URL has ?variant=)
+    updateUI();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Product page",
+  "tag": "section",
+  "class": "section-product",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow (when vendor empty)",
+      "default": "Oneness — Pancha Deepam"
+    },
+    {
+      "type": "textarea",
+      "id": "short_desc",
+      "label": "Short description fallback",
+      "default": "A soot-free, sattvic lamp oil blended from the five holy oils — cow's ghee, coconut, castor, gingelly and mahua."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_prebook_banner",
+      "label": "Show pre-book banner above price",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "prebook_banner_text",
+      "label": "Pre-book banner text",
+      "default": "Pre-book now · Shipping from 10 June 2026"
+    },
+    {
+      "type": "header",
+      "content": "Purchase options"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_prebook",
+      "label": "Show purchase options",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "prebook_title",
+      "label": "Pre-book title",
+      "default": "Pre-book now"
+    },
+    {
+      "type": "text",
+      "id": "prebook_tag",
+      "label": "Pre-book badge text",
+      "default": "Early access"
+    },
+    {
+      "type": "textarea",
+      "id": "prebook_desc",
+      "label": "Pre-book description",
+      "default": "Orders will start shipping from 10th June 2026. Reserve yours from the first hand-blended batch — priority dispatch."
+    },
+    {
+      "type": "text",
+      "id": "onetime_title",
+      "label": "One-time title",
+      "default": "One-time purchase"
+    },
+    {
+      "type": "textarea",
+      "id": "onetime_desc",
+      "label": "One-time description",
+      "default": "Ships from 10th June 2026 onwards. Free shipping above ₹499."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Main product"
+    }
+  ]
+}
+{% endschema %}

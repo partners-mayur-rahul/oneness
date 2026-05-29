@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" class="no-js">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="{{ settings.color_primary }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- else -%}
+      <link rel="icon" type="image/svg+xml" href="{{ 'favicon.svg' | asset_url }}">
+      <link rel="icon" type="image/png" href="{{ 'favicon.png' | asset_url }}">
+    {%- endif -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- else -%}
+      <meta name="description" content="Oneness Pancha Deepam — 100% soot-free prayer oil blended from cow's ghee, gingelly, castor, coconut & mahua oils. Clean flame for daily pooja. Shop now.">
+    {%- endif -%}
+
+    {%- comment -%} Open Graph / Social sharing {%- endcomment -%}
+    <meta property="og:site_name" content="{{ shop.name }}">
+    <meta property="og:title" content="{{ page_title | escape }}">
+    <meta property="og:description" content="{{ page_description | default: 'Oneness Pancha Deepam — 100% soot-free prayer oil blended from five sacred oils for clean indoor worship.' | escape }}">
+    <meta property="og:type" content="{% if template contains 'product' %}product{% else %}website{% endif %}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    {%- if template contains 'product' and product.featured_media -%}
+      <meta property="og:image" content="https:{{ product.featured_media | image_url: width: 1200 }}">
+    {%- endif -%}
+    <meta name="twitter:card" content="summary_large_image">
+
+    {%- comment -%} Structured data for product pages {%- endcomment -%}
+    {%- if template contains 'product' -%}
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Product",
+          "name": {{ product.title | json }},
+          "description": {{ product.description | strip_html | truncatewords: 60 | json }},
+          "brand": { "@type": "Brand", "name": {{ product.vendor | json }} },
+          {%- if product.featured_media -%}
+            "image": "https:{{ product.featured_media | image_url: width: 1200 }}",
+          {%- endif -%}
+          "offers": {
+            "@type": "AggregateOffer",
+            "priceCurrency": "{{ shop.currency }}",
+            "lowPrice": {{ product.price_min | money_without_currency | strip_html | json }},
+            "highPrice": {{ product.price_max | money_without_currency | strip_html | json }},
+            "offerCount": {{ product.variants.size }},
+            "availability": "https://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}"
+          }
+        }
+      </script>
+    {%- endif -%}
+
+    {%- comment -%} Organization structured data {%- endcomment -%}
+    {%- if template == 'index' -%}
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "Oneness",
+          "url": "{{ shop.url }}",
+          "sameAs": [
+            "https://www.facebook.com/OnenessIncense/",
+            "https://www.instagram.com/oneness.oil"
+          ]
+        }
+      </script>
+    {%- endif -%}
+
+    {%- comment -%} Sacred & Premium typography pairing {%- endcomment -%}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap">
+
+    {{ content_for_header }}
+
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+
+    <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  </head>
+
+  <body class="template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }}">
+    <a class="skip-to-content-link" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
+
+    {%- section 'header' -%}
+
+    <main id="MainContent" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {%- section 'footer' -%}
+
+    <ul hidden>
+      <li id="a11y-new-window-message">{{ 'accessibility.new_window' | t }}</li>
+    </ul>
+  </body>
+</html>

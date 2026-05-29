@@ -1,0 +1,124 @@
+{%- comment -%}
+  Health Benefits Split-Screen
+  - Left: toxic kerosene / commercial lamp oil
+  - Right: Oneness soot-free oil
+  - Center medallion divider (desktop), stacked on mobile
+{%- endcomment -%}
+
+<section class="split" aria-labelledby="split-heading-{{ section.id }}" id="benefits">
+  <div class="split__heading-bar" data-reveal>
+    <h2 id="split-heading-{{ section.id }}">{{ section.settings.heading }}</h2>
+    <div class="ornament" aria-hidden="true"><span>✦</span></div>
+  </div>
+
+  <div class="split__hero" aria-hidden="true">
+    <img src="{{ 'health-comparison.png' | asset_url }}"
+         alt="Toxic lamp oil versus clean Pancha Deepam comparison"
+         width="1920" height="1080"
+         loading="lazy">
+  </div>
+
+  <div class="split__side split__side--toxic" data-reveal>
+    <span class="split__tag">{{ section.settings.toxic_tag }}</span>
+    <h3>{{ section.settings.toxic_heading }}</h3>
+    <p style="opacity:0.85;">{{ section.settings.toxic_intro }}</p>
+    <ul class="split__list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'toxic_point' -%}
+          <li {{ block.shopify_attributes }}>
+            <span class="split__icon split__icon--bad" aria-hidden="true">✕</span>
+            <span>{{ block.settings.text }}</span>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+
+  <div class="split__divider" aria-hidden="true">vs</div>
+
+  <div class="split__side split__side--clean" data-reveal>
+    <span class="split__tag">{{ section.settings.clean_tag }}</span>
+    <h3>{{ section.settings.clean_heading }}</h3>
+    <p style="color: var(--color-muted);">{{ section.settings.clean_intro }}</p>
+    <ul class="split__list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'clean_point' -%}
+          <li {{ block.shopify_attributes }}>
+            <span class="split__icon split__icon--good" aria-hidden="true">✓</span>
+            <span>{{ block.settings.text }}</span>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+    {%- if section.settings.cta_text != blank -%}
+      <div style="margin-top: 32px;">
+        <a href="{{ section.settings.cta_link | default: '#' }}" class="btn btn--dark">{{ section.settings.cta_text }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Health Benefits Split",
+  "tag": "section",
+  "class": "section-split",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading (screen-reader only)",
+      "default": "Toxic lamp oil vs. Oneness Pancha Deepam"
+    },
+    {
+      "type": "header",
+      "content": "Left side — toxic"
+    },
+    { "type": "text", "id": "toxic_tag", "label": "Tag", "default": "Commercial lamp oil" },
+    { "type": "text", "id": "toxic_heading", "label": "Heading", "default": "What you didn't know you were breathing" },
+    { "type": "textarea", "id": "toxic_intro", "label": "Intro",
+      "default": "Most lamp oils today are blended with kerosene and paraffin. Lit indoors, day after day, they coat your home — and your lungs — with fine soot." },
+    {
+      "type": "header",
+      "content": "Right side — clean"
+    },
+    { "type": "text", "id": "clean_tag", "label": "Tag", "default": "Oneness Pancha Deepam" },
+    { "type": "text", "id": "clean_heading", "label": "Heading", "default": "A flame as pure as the prayer behind it" },
+    { "type": "textarea", "id": "clean_intro", "label": "Intro",
+      "default": "Five plant and dairy oils, cold-pressed and balanced by hand. Burns clean, smells clean, leaves no black residue on your idols or your walls." },
+    { "type": "text", "id": "cta_text", "label": "CTA text", "default": "See the ingredients" },
+    { "type": "url",  "id": "cta_link", "label": "CTA link" }
+  ],
+  "blocks": [
+    {
+      "type": "toxic_point",
+      "name": "Toxic point",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Point" }
+      ]
+    },
+    {
+      "type": "clean_point",
+      "name": "Clean point",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Point" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Health Benefits Split",
+      "blocks": [
+        { "type": "toxic_point", "settings": { "text": "Releases benzene, formaldehyde and PM2.5 soot indoors" } },
+        { "type": "toxic_point", "settings": { "text": "Stains idols, walls, and ceilings black over time" } },
+        { "type": "toxic_point", "settings": { "text": "Aggravates asthma, sinus and respiratory conditions" } },
+        { "type": "toxic_point", "settings": { "text": "Synthetic perfume masks chemical odor" } },
+        { "type": "clean_point", "settings": { "text": "Zero kerosene, zero paraffin, zero synthetic fragrance" } },
+        { "type": "clean_point", "settings": { "text": "Burns without soot — safe for daily indoor pooja" } },
+        { "type": "clean_point", "settings": { "text": "Pressed from cow's ghee, coconut, castor, gingelly, mahua" } },
+        { "type": "clean_point", "settings": { "text": "Carries the sattvic fragrance of the oils themselves" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

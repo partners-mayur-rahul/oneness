@@ -1,0 +1,150 @@
+{%- assign featured_product = section.settings.product -%}
+{%- assign current_variant = featured_product.selected_or_first_available_variant -%}
+
+<section class="home-product" id="shop" aria-labelledby="home-product-heading-{{ section.id }}">
+  <div class="page-width home-product__layout">
+    <div class="home-product__copy" data-reveal>
+      <div class="eyebrow">{{ section.settings.eyebrow }}</div>
+      <h2 id="home-product-heading-{{ section.id }}">{{ section.settings.heading }}</h2>
+      <div class="ornament" aria-hidden="true"><span>✦</span></div>
+      <p>{{ section.settings.intro }}</p>
+
+      <div class="home-product__proof">
+        <span>100% soot-free</span>
+        <span>No kerosene or paraffin</span>
+        <span>Five sacred oils</span>
+      </div>
+
+      <div class="home-product__marketplaces">
+        {%- if section.settings.amazon_url != blank -%}
+          <a href="{{ section.settings.amazon_url }}" target="_blank" rel="noopener" class="home-product__marketplace">View on Amazon</a>
+        {%- endif -%}
+        {%- if section.settings.nas_url != blank -%}
+          <a href="{{ section.settings.nas_url }}" target="_blank" rel="noopener" class="home-product__marketplace">View product story</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="home-product__card">
+      <div class="home-product__media">
+        {%- if featured_product.featured_image != blank -%}
+          {{ featured_product.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '360,540,720,800', alt: featured_product.title }}
+        {%- else -%}
+          <img src="{{ 'product-bottle.png' | asset_url }}"
+               alt="Oneness Pancha Deepam Prayer Oil bottle"
+               width="2000" height="2000"
+               loading="lazy"
+               class="home-product__bottle-img">
+        {%- endif -%}
+        {%- if false -%}
+          <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="homeOil-{{ section.id }}" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#FFE9A3"/>
+                <stop offset="100%" stop-color="#C9A24A"/>
+              </linearGradient>
+            </defs>
+            <rect x="165" y="42" width="70" height="44" rx="5" fill="#1F1410"/>
+            <path d="M145 92 L145 116 Q145 134 174 146 L174 348 Q174 372 200 372 Q226 372 226 348 L226 146 Q255 134 255 116 L255 92 Z" fill="url(#homeOil-{{ section.id }})" stroke="#6B1B2C" stroke-width="2"/>
+            <rect x="178" y="202" width="44" height="86" fill="#FBF6EC" opacity="0.7" rx="3"/>
+            <text x="200" y="244" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="13" fill="#6B1B2C" letter-spacing="2">ONENESS</text>
+            <text x="200" y="263" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#6B1B2C" letter-spacing="3">PANCHA DEEPAM</text>
+          </svg>
+        {%- endif -%}
+      </div>
+
+      <div class="home-product__form">
+        <h3>{{ featured_product.title | default: 'Oneness Pancha Deepam Prayer Oil' }}</h3>
+
+        {%- if featured_product and featured_product.id and featured_product.variants.size > 0 -%}
+          {%- form 'product', featured_product -%}
+            <input type="hidden" name="id" value="{{ current_variant.id }}" data-home-variant-id>
+
+            <label class="product__variant-label">
+              Size
+              <strong data-home-selected-size>{{ current_variant.title }}</strong>
+            </label>
+            <div class="product__sizes home-product__sizes" role="radiogroup" aria-label="Bottle size">
+              {%- for variant in featured_product.variants -%}
+                <label class="product__size">
+                  <input type="radio"
+                         name="home-size-{{ section.id }}"
+                         value="{{ variant.title | escape }}"
+                         data-home-variant-option
+                         data-variant-id="{{ variant.id }}"
+                         data-variant-title="{{ variant.title | escape }}"
+                         {% if variant.id == current_variant.id %}checked{% endif %}
+                         {% unless variant.available %}disabled{% endunless %}>
+                  <div class="product__size-value">{{ variant.title }}</div>
+                  <div class="product__size-price">{{ variant.price | money }}</div>
+                </label>
+              {%- endfor -%}
+            </div>
+
+            <input type="hidden" name="properties[Purchase option]" value="Pre-book">
+            <div class="purchase-option--prebook-only" style="padding:14px 16px;margin-bottom:16px;">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span style="font-weight:600;color:var(--color-primary);font-size:0.92rem;">Pre-book now
+                  <span class="purchase-option__tag">Early access</span>
+                </span>
+              </div>
+              <span style="font-size:0.84rem;color:var(--color-muted);line-height:1.5;">Ships from 10th June 2026. Reserve yours from the first batch — priority dispatch.</span>
+            </div>
+
+            <button type="submit" name="add" class="btn btn--primary home-product__submit" {% unless current_variant.available %}disabled{% endunless %}>
+              Pre-book Now
+            </button>
+          {%- endform -%}
+        {%- else -%}
+          <div class="home-product__fallback-sizes">
+            <span>200ml</span>
+            <span>500ml</span>
+            <span>1L</span>
+            <span>5L</span>
+          </div>
+          <a href="/products/oneness-pancha-deepam-prayer-oil" class="btn btn--primary home-product__submit">Shop now</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const root = document.getElementById('shop');
+    if (!root) return;
+    const variantId = root.querySelector('[data-home-variant-id]');
+    const selectedSize = root.querySelector('[data-home-selected-size]');
+    const options = root.querySelectorAll('[data-home-variant-option]');
+    options.forEach(function (option) {
+      option.addEventListener('change', function () {
+        if (variantId) variantId.value = option.dataset.variantId;
+        if (selectedSize) selectedSize.textContent = option.dataset.variantTitle;
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Product subscription",
+  "tag": "section",
+  "class": "section-home-product",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Choose your bottle" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Made for daily pooja. Delivered before you run out." },
+    { "type": "textarea", "id": "intro", "label": "Intro", "default": "Select 200ml, 500ml, 1L or 5L for your home, temple or gifting needs." },
+    { "type": "text", "id": "subscription_tag", "label": "Subscription badge", "default": "Best for daily use" },
+    { "type": "textarea", "id": "subscription_desc", "label": "Subscription description", "default": "Deliver 1 Litre every month. Pause or cancel anytime." },
+    { "type": "url", "id": "amazon_url", "label": "Amazon URL" },
+    { "type": "url", "id": "nas_url", "label": "Product story URL" }
+  ],
+  "presets": [
+    {
+      "name": "Product subscription"
+    }
+  ]
+}
+{% endschema %}

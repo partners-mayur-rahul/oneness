@@ -1,0 +1,64 @@
+<section class="cart">
+  <div class="page-width" style="padding-top: 60px; padding-bottom: 100px;">
+    <h1>Your basket</h1>
+
+    {%- if cart.item_count == 0 -%}
+      <p style="color: var(--color-muted); margin: 20px 0 30px;">Your basket is empty.</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">Continue shopping</a>
+    {%- else -%}
+      {%- form 'cart', cart, novalidate: 'novalidate' -%}
+        <table style="width:100%; border-collapse: collapse; margin: 30px 0;">
+          <thead>
+            <tr style="text-align: left; border-bottom: 1px solid rgba(31,20,16,0.1);">
+              <th style="padding: 16px 0;">Product</th>
+              <th style="padding: 16px 0;">Quantity</th>
+              <th style="padding: 16px 0; text-align: right;">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for item in cart.items -%}
+              <tr style="border-bottom: 1px solid rgba(31,20,16,0.06);">
+                <td style="padding: 20px 0; display: flex; gap: 16px; align-items: center;">
+                  {%- if item.image -%}
+                    <img src="{{ item.image | image_url: width: 120 }}" alt="{{ item.title }}" width="60" height="60" style="border-radius: 8px; object-fit: cover;">
+                  {%- endif -%}
+                  <div>
+                    <strong>{{ item.product.title }}</strong>
+                    <div style="color: var(--color-muted); font-size: 0.9rem;">{{ item.variant.title }}</div>
+                    {%- for prop in item.properties -%}
+                      {%- unless prop.last == blank -%}
+                        <div style="color: var(--color-muted); font-size: 0.85rem;">{{ prop.first }}: {{ prop.last }}</div>
+                      {%- endunless -%}
+                    {%- endfor -%}
+                  </div>
+                </td>
+                <td style="padding: 20px 0;">
+                  <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" style="width: 60px; padding: 6px; border: 1px solid rgba(31,20,16,0.12); border-radius: 6px; text-align: center;">
+                </td>
+                <td style="padding: 20px 0; text-align: right; font-family: var(--font-display); font-size: 1.1rem;">{{ item.final_line_price | money }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 30px;">
+          <div>
+            <div style="color: var(--color-muted); font-size: 0.9rem;">Subtotal</div>
+            <div style="font-family: var(--font-display); font-size: 2rem; color: var(--color-primary);">{{ cart.total_price | money }}</div>
+          </div>
+          <div style="display: flex; gap: 12px;">
+            <button type="submit" name="update" class="btn btn--ghost" style="color: var(--color-primary); border-color: var(--color-primary);">Update</button>
+            <button type="submit" name="checkout" class="btn btn--primary">Checkout</button>
+          </div>
+        </div>
+      {%- endform -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": []
+}
+{% endschema %}

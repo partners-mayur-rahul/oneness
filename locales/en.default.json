@@ -1,0 +1,23 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "new_window": "Opens in a new window"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "pre_book": "Pre-book your bottle",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "quantity": "Quantity",
+      "size": "Volume",
+      "description": "Description"
+    }
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "new_window": "Opens in a new window"
+  }
+}

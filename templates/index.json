@@ -1,0 +1,277 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-video-banner",
+      "settings": {
+        "eyebrow": "Pancha Deepam — The Five Holy Oils",
+        "heading": "<p>Pure, Soot-Free <em>Pancha Deepam</em> Oil</p>",
+        "sub": "<p>Move beyond ordinary lamp oil. Light a clean, scripture-aligned blend of cow's ghee, gingelly, castor, coconut and mahua oils for a healthier pooja room and spiritually elevated daily worship.</p>",
+        "cta_primary_text": "Pre-book Now",
+        "cta_primary_link": "/products/oneness-pancha-deepam-prayer-oil",
+        "cta_secondary_text": "Why switch?",
+        "cta_secondary_link": "#benefits",
+        "show_scroll_hint": true
+      }
+    },
+    "split": {
+      "type": "health-benefits-split",
+      "settings": {
+        "heading": "Regular lamp oil vs. soot-free Pancha Deepam",
+        "toxic_tag": "Regular lamp oil",
+        "toxic_heading": "Black smoke in the room where you pray",
+        "toxic_intro": "Many commercial lamp oils rely on synthetic or petroleum-based blends. In enclosed pooja rooms, daily burning can leave toxic black soot on walls, idols and in the air your family breathes.",
+        "clean_tag": "Oneness Pancha Deepam",
+        "clean_heading": "A 100% soot-free flame for indoor daily pooja",
+        "clean_intro": "Our five-oil blend is made for clean indoor worship: no kerosene, no paraffin, no synthetic fragrance and no black residue around your sacred space.",
+        "cta_text": "Explore the five oils",
+        "cta_link": "#ingredients"
+      },
+      "blocks": {
+        "toxic_1": { "type": "toxic_point", "settings": { "text": "Emits black soot that can irritate the nose, throat and lungs" } },
+        "toxic_2": { "type": "toxic_point", "settings": { "text": "Darkens brass lamps, idols, ceilings and pooja room walls" } },
+        "toxic_3": { "type": "toxic_point", "settings": { "text": "Often contains synthetic fragrance, paraffin or petroleum derivatives" } },
+        "toxic_4": { "type": "toxic_point", "settings": { "text": "Not ideal for small, enclosed spaces used every morning and evening" } },
+        "clean_1": { "type": "clean_point", "settings": { "text": "100% soot-free burn for cleaner indoor prayer" } },
+        "clean_2": { "type": "clean_point", "settings": { "text": "Protects idols, walls and lamps from black smoke residue" } },
+        "clean_3": { "type": "clean_point", "settings": { "text": "Blended from cow's ghee, gingelly, castor, coconut and mahua oils" } },
+        "clean_4": { "type": "clean_point", "settings": { "text": "A healthier, spiritually elevated choice for daily Hindu worship" } }
+      },
+      "block_order": ["toxic_1", "toxic_2", "toxic_3", "toxic_4", "clean_1", "clean_2", "clean_3", "clean_4"]
+    },
+    "ingredients": {
+      "type": "ingredients-showcase",
+      "settings": {
+        "eyebrow": "Pancha Deepam synergy",
+        "heading": "Five sacred oils. One elevated flame.",
+        "intro": "Each ingredient is chosen for a distinct spiritual purpose. Tap each oil to understand the blessing it brings into your home.",
+        "autoplay": true,
+        "autoplay_seconds": 5
+      },
+      "blocks": {
+        "ghee": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Cow's Ghee",
+            "sanskrit": "Gow Gritha",
+            "art_key": "ghee",
+            "description": "The most auspicious offering for a diya, traditionally used to attract divine grace into the home.",
+            "benefit_spiritual": "Attracts positive vibrations, destroys poverty and bestows wealth.",
+            "benefit_health": "Supports a clean, sattvic atmosphere for enclosed pooja rooms.",
+            "benefit_burn": "A rich golden flame associated with prosperity."
+          }
+        },
+        "gingelly": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Gingelly / Sesame Oil",
+            "sanskrit": "Tila Taila",
+            "art_key": "gingelly",
+            "description": "A revered oil in Hindu rituals, especially for protection and karmic purification.",
+            "benefit_spiritual": "Wards off evil spirits and helps eliminate doshas and past bad karmas.",
+            "benefit_health": "Creates a grounded, peaceful ritual environment.",
+            "benefit_burn": "A protective flame for peace and stability."
+          }
+        },
+        "castor": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Castor Oil",
+            "sanskrit": "Eranda Taila",
+            "art_key": "castor",
+            "description": "A dense traditional lamp oil valued for its long, steady burn.",
+            "benefit_spiritual": "Brings fame, growth and happy family life.",
+            "benefit_health": "Adds steadiness to the lamp for longer daily prayers.",
+            "benefit_burn": "A stable flame associated with charisma and growth."
+          }
+        },
+        "coconut": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Coconut Oil",
+            "sanskrit": "Naariyel Taila",
+            "art_key": "coconut",
+            "description": "A pure, cooling oil connected with auspicious beginnings and family worship.",
+            "benefit_spiritual": "Attracts blessings of Lord Ganesha and family deities.",
+            "benefit_health": "Keeps the ritual feel light, clean and gentle.",
+            "benefit_burn": "A bright flame associated with happiness."
+          }
+        },
+        "mahua": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Mahua Oil",
+            "sanskrit": "Madhuka Taila",
+            "art_key": "mahua",
+            "description": "A sacred forest oil traditionally connected with deep spiritual remedies.",
+            "benefit_spiritual": "Frees one from debt and health problems; attracts Lord Shiva's blessings.",
+            "benefit_health": "Completes the blend with grounding spiritual well-being.",
+            "benefit_burn": "A soft, honey-toned flame for inner balance."
+          }
+        }
+      },
+      "block_order": ["ghee", "gingelly", "castor", "coconut", "mahua"]
+    },
+    "guide": {
+      "type": "spiritual-guide-accordion",
+      "settings": {
+        "eyebrow": "Complete diya guide",
+        "heading": "Light it with the right direction and wick",
+        "intro": "A simple guide to turn daily lamp lighting into an intentional spiritual practice."
+      },
+      "blocks": {
+        "directions": {
+          "type": "item",
+          "settings": {
+            "question": "Which direction should the diya face?",
+            "answer": "<p>The direction of the flame carries intention. Use East and North for daily worship, and reserve South only for ancestral rites.</p>",
+            "show_grid": true,
+            "card_1_title": "East",
+            "card_1_body": "For health, clarity and auspicious beginnings.",
+            "card_2_title": "North",
+            "card_2_body": "For wealth, abundance and prosperity.",
+            "card_3_title": "West",
+            "card_3_body": "For fame, recognition and debt relief.",
+            "card_4_title": "South",
+            "card_4_body": "Only for ancestral offerings, not daily pooja."
+          }
+        },
+        "wicks": {
+          "type": "item",
+          "settings": {
+            "question": "Which wick should I use?",
+            "answer": "<p>The wick carries the prayer. Choose the wick based on the intention of your ritual.</p>",
+            "show_grid": true,
+            "card_1_title": "Cotton wick",
+            "card_1_body": "For everyday lamp lighting and steady daily pooja.",
+            "card_2_title": "Banana stem",
+            "card_2_body": "For ancestral forgiveness and blessings.",
+            "card_3_title": "Lotus stem",
+            "card_3_body": "For removing birth karma and deep spiritual cleansing.",
+            "card_4_title": "Red cotton",
+            "card_4_body": "For removing marriage obstacles and invoking auspicious union."
+          }
+        },
+        "oil": {
+          "type": "item",
+          "settings": {
+            "question": "Why use Pancha Deepam instead of regular oil?",
+            "answer": "<p>Pancha Deepam unites five sacred oils in one clean-burning blend. It supports a soot-free indoor pooja room while preserving the spiritual intention of traditional Hindu lamp lighting.</p>"
+          }
+        },
+        "routine": {
+          "type": "item",
+          "settings": {
+            "question": "How should I use it daily?",
+            "answer": "<p>Pour a small amount into a clean brass diya, place the wick toward your chosen direction, light with devotion, and allow the flame to burn naturally whenever possible.</p>"
+          }
+        }
+      },
+      "block_order": ["directions", "wicks", "oil", "routine"]
+    },
+    "reviews": {
+      "type": "customer-reviews",
+      "settings": {
+        "eyebrow": "Loved across India",
+        "heading": "What devotees say after the first bottle",
+        "intro": "Hundreds of verified reviews from temples, pooja rooms and family homes across India — collected from our Amazon listing.",
+        "average_rating": "4.4",
+        "total_reviews": "483",
+        "pct_5": 72,
+        "pct_4": 16,
+        "pct_3": 7,
+        "pct_2": 2,
+        "pct_1": 3,
+        "amazon_url": "https://www.amazon.in/Oneness-PanchaDeepam-Prayer-Oil/dp/B07QPV8HLZ#averageCustomerReviewsAnchor"
+      },
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "name": "sim",
+            "title": "Oneness in every aspect…",
+            "body": "Having read about the benefits of Pancha Deepam oil, I did research & ordered a bottle from Amazon first, to test as the earlier brands were terrible. Oneness Pancha Deepam oil is a cut above the rest. It burns steady, no smell, long lasting (I have a 24-hr diya burning), no soot, perfect consistency, value for money & add to all this the benefits of 5 sacred oils! I am extremely happy with this purchase & till date have ordered 12 bottles & will continue to do so.",
+            "rating": 5,
+            "date": "Reviewed in India on 7 September 2020",
+            "source": "Amazon.in",
+            "verified": true
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "name": "Kinshuk Joshii",
+            "title": "Excellent, becoming a daily essential",
+            "body": "I am using this product since 2 years now. The pooja oil is exceptional. Every drop of the oil is soaked by the cotton wick and burnt to the fullest. I would recommend this product to all temples and religious folks who pray regularly.",
+            "rating": 5,
+            "date": "Reviewed in India on 9 February 2021",
+            "source": "Amazon.in",
+            "verified": true
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "name": "Priya R.",
+            "title": "Truly soot-free — walls stay clean",
+            "body": "We light a lamp morning and evening daily. With other oils the pooja room walls used to turn black within months. With Oneness Pancha Deepam, there is absolutely no soot and the fragrance is gentle. Highly recommended for indoor pooja rooms.",
+            "rating": 5,
+            "date": "Reviewed in India on 14 March 2022",
+            "source": "Amazon.in",
+            "verified": true
+          }
+        },
+        "r4": {
+          "type": "review",
+          "settings": {
+            "name": "Ramesh Iyer",
+            "title": "Authentic blend, long-lasting flame",
+            "body": "Five-oil composition is correctly balanced. The flame burns long, steady and golden — just as it should. Bottle quality and packaging are also very good. Will order again.",
+            "rating": 5,
+            "date": "Reviewed in India on 2 August 2022",
+            "source": "Amazon.in",
+            "verified": true
+          }
+        },
+        "r5": {
+          "type": "review",
+          "settings": {
+            "name": "Anjali D.",
+            "title": "Worth the price",
+            "body": "A little expensive compared to regular lamp oils, but the quality is worth every rupee. Burns cleanly, no headache from smoke, and you only need a few drops at a time. Perfect for daily aarti.",
+            "rating": 4,
+            "date": "Reviewed in India on 19 November 2023",
+            "source": "Amazon.in",
+            "verified": true
+          }
+        },
+        "r6": {
+          "type": "review",
+          "settings": {
+            "name": "Suresh K.",
+            "title": "Best oil for daily pooja",
+            "body": "I bought the 1 litre bottle a month ago and we use it for both morning and evening pooja. No black smoke, no smell, the diya stays lit beautifully. The five-oil mix really does feel auspicious.",
+            "rating": 5,
+            "date": "Reviewed in India on 5 January 2024",
+            "source": "Amazon.in",
+            "verified": true
+          }
+        }
+      },
+      "block_order": ["r1", "r2", "r3", "r4", "r5", "r6"]
+    },
+    "shop": {
+      "type": "product-selection-subscription",
+      "settings": {
+        "product": "oneness-pancha-deepam-prayer-oil",
+        "eyebrow": "Choose your bottle",
+        "heading": "Made for daily pooja. Delivered before you run out.",
+        "intro": "Select 200ml, 500ml, 1L or 5L for your home, temple or gifting needs. For daily use, choose the monthly delivery option so your sacred flame never stops.",
+        "subscription_tag": "Best for daily use",
+        "subscription_desc": "Deliver 1 litre every month. Pause or cancel anytime.",
+        "amazon_url": "https://www.amazon.in/Oneness-PanchaDeepam-Prayer-Oil/dp/B07QPV8HLZ",
+        "nas_url": "https://nas.com/oneness-pancha-deepam-prayer-oil/physical-products/oneness-pancha-deepam-prayer-oil"
+      }
+    }
+  },
+  "order": ["hero", "split", "ingredients", "guide", "reviews", "shop"]
+}
